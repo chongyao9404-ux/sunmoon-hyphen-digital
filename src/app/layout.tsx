@@ -91,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </a>
           <a href={LINE_HREF}>
             <LineGlyph />
-            LINE 諮詢
+            {SITE.lineUrl ? "LINE 諮詢" : "LINE 準備中"}
           </a>
           <Link href="/brand-check" className="mb-primary">
             免費健檢

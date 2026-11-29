@@ -97,6 +97,7 @@ export function ContactButtons({ center = false }: { center?: boolean }) {
       <a href={LINE_HREF} className="btn btn-white" {...(SITE.lineUrl ? { rel: "noopener", target: "_blank" } : {})}>
         <LineGlyph className="btn-line-glyph" />
         立即加入 LINE 官方帳號
+        {SITE.lineUrl ? null : <span className="btn-soon">準備中</span>}
       </a>
     </div>
   );

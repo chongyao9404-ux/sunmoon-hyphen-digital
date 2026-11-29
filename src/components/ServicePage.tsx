@@ -1,33 +1,40 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SERVICES, SERVICE_ORDER, type ServiceDetail } from "@/lib/content";
+import { SERVICES, SERVICE_ORDER, type Faq, type ServiceDetail, type ServiceKey } from "@/lib/content";
 import { absoluteUrl, SITE } from "@/lib/site";
 import { Icon, type IconName } from "./Icon";
-import { breadcrumbLd, CheckList, CtaBand, DataBasisNote, JsonLd, PageHero, SectionHead } from "./ui";
+import { breadcrumbLd, CheckList, CtaBand, DataBasisNote, faqLd, FaqList, JsonLd, PageHero, SectionHead } from "./ui";
 
-const ICON_BY_SLUG: Record<string, IconName> = {
-  "/geo-ai-search": "ai",
-  "/consulting": "consulting",
-  "/market-research": "research",
-  "/ad-design": "design",
-  "/performance": "performance",
+export const SERVICE_ICON: Record<ServiceKey, IconName> = {
+  geo: "ai",
+  consulting: "consulting",
+  research: "research",
+  brand: "brand",
+  design: "design",
+  video: "video",
+  social: "social",
+  performance: "performance",
 };
 
-/** 服務頁共用版型：痛點 → 做法 → 交付內容 → 資料基礎說明 → 其他服務 → CTA */
+/** 服務頁共用版型：痛點 → 做法 → 交付內容 → 資料基礎說明 → 常見問題 → 其他服務 → CTA */
 export function ServicePage({
   service,
   kicker,
   heroTitle,
   before,
   after,
+  extraFaqs = [],
 }: {
   service: ServiceDetail;
   kicker: string;
   heroTitle?: ReactNode;
   before?: ReactNode;
   after?: ReactNode;
+  /** 附加在服務專屬問答之後的共用問答 */
+  extraFaqs?: Faq[];
 }) {
   const others = SERVICE_ORDER.map((k) => SERVICES[k]).filter((s) => s.slug !== service.slug);
+  const faqs = [...(service.faqs ?? []), ...extraFaqs];
   return (
     <>
       <JsonLd
@@ -42,6 +49,7 @@ export function ServicePage({
         }}
       />
       <JsonLd data={breadcrumbLd([{ name: service.title, path: service.slug }])} />
+      {faqs.length ? <JsonLd data={faqLd(faqs)} /> : null}
 
       <PageHero kicker={kicker} title={heroTitle ?? service.title} lead={service.lead} crumbs={[{ name: service.title, path: service.slug }]}>
         <div className="btn-row">
@@ -97,6 +105,15 @@ export function ServicePage({
 
       {after}
 
+      {faqs.length ? (
+        <section className="section" aria-labelledby="svc-faq-title">
+          <div className="container narrow">
+            <SectionHead kicker="FAQ" title={`${service.title}常見問題`} id="svc-faq-title" />
+            <FaqList faqs={faqs} />
+          </div>
+        </section>
+      ) : null}
+
       <section className="section section-alt" aria-labelledby="others-title">
         <div className="container">
           <SectionHead kicker="MORE SERVICES" title="其他服務" id="others-title" />
@@ -104,7 +121,7 @@ export function ServicePage({
             {others.map((s) => (
               <Link key={s.slug} href={s.slug} className="service-card">
                 <span className="icon-ring">
-                  <Icon name={ICON_BY_SLUG[s.slug]} />
+                  <Icon name={SERVICE_ICON[s.key]} />
                 </span>
                 <span className="service-card-title">{s.title}</span>
                 <span className="service-card-text">{s.short}</span>
@@ -118,5 +135,3 @@ export function ServicePage({
     </>
   );
 }
-
-export { ICON_BY_SLUG };

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BrandCheckForm } from "@/components/BrandCheckForm";
 import { Icon } from "@/components/Icon";
 import { LogoFull } from "@/components/Logo";
-import { ICON_BY_SLUG } from "@/components/ServicePage";
+import { SERVICE_ICON } from "@/components/ServicePage";
 import { ContactButtons, CtaBand, DataBasisNote, FaqList, JsonLd, SectionHead, CheckList, faqLd } from "@/components/ui";
 import { AUDIENCES, FAQS, JOURNEY, PILLARS, PROCESS, SERVICES, SERVICE_ORDER } from "@/lib/content";
 import { SITE } from "@/lib/site";
@@ -172,7 +172,7 @@ export default function HomePage() {
             {rest.map((s) => (
               <Link key={s.slug} href={s.slug} className="service-card">
                 <span className="icon-ring">
-                  <Icon name={ICON_BY_SLUG[s.slug]} />
+                  <Icon name={SERVICE_ICON[s.key]} />
                 </span>
                 <span className="service-card-title">{s.title}</span>
                 <span className="service-card-text">{s.short}</span>

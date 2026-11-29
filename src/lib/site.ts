@@ -1,3 +1,5 @@
+import { SERVICES, SERVICE_ORDER } from "./content";
+
 /**
  * 全站共用設定（品牌資訊、聯絡方式、選單、功能開關）。
  * 頁面文字、結構化資料（JSON-LD）、sitemap 與 llms.txt 都從這裡讀取，避免資訊不一致。
@@ -56,13 +58,11 @@ export interface NavItem {
   desc?: string;
 }
 
-export const SERVICE_NAV: NavItem[] = [
-  { href: "/geo-ai-search", label: "GEO 與 AI 搜尋曝光", desc: "讓 AI 搜尋認識、引用並推薦您的品牌" },
-  { href: "/consulting", label: "網路行銷顧問", desc: "站在經營者角度，找出問題與方向" },
-  { href: "/market-research", label: "市場調查與競品分析", desc: "了解市場、顧客與競爭對手" },
-  { href: "/ad-design", label: "廣告設計", desc: "海報、DM、短影音、品牌形象" },
-  { href: "/performance", label: "成效分析", desc: "用數據檢視成果、調整策略" },
-];
+export const SERVICE_NAV: NavItem[] = SERVICE_ORDER.map((k) => ({
+  href: SERVICES[k].slug,
+  label: SERVICES[k].title,
+  desc: SERVICES[k].short,
+}));
 
 export const MAIN_NAV: NavItem[] = [
   { href: "/cases", label: "客戶案例" },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LocalSearchSlot } from "@/components/LocalSearchSlot";
 import { ServicePage } from "@/components/ServicePage";
-import { FaqList, JsonLd, SectionHead, faqLd } from "@/components/ui";
+import { SectionHead } from "@/components/ui";
 import { FAQS, SERVICES } from "@/lib/content";
 import { pageMeta } from "@/lib/site";
 
@@ -18,7 +18,6 @@ const GEO_FAQ = [FAQS[1], FAQS[2], FAQS[7]];
 export default function GeoPage() {
   return (
     <>
-      <JsonLd data={faqLd(GEO_FAQ)} />
       <ServicePage
         service={s}
         kicker="GEO・AI SEARCH VISIBILITY"
@@ -72,6 +71,13 @@ export default function GeoPage() {
                   </tbody>
                 </table>
               </div>
+              <h3 className="mini-title center">GEO 適合哪些品牌？</h3>
+              <ul className="geo-fit">
+                <li>顧客會先上網或問 AI 比較再決定的行業，例如課程、美容、餐飲與專業服務。</li>
+                <li>品牌資訊散落在官網、社群與各平台，說法不一致的店家。</li>
+                <li>已經有好口碑，但在網路上不容易被找到的在地品牌。</li>
+                <li>準備推出新服務，希望一開始就把資訊整理清楚的團隊。</li>
+              </ul>
               <ul className="platforms" aria-label="常見的 AI 搜尋工具">
                 <li>ChatGPT</li>
                 <li>Gemini</li>
@@ -82,17 +88,8 @@ export default function GeoPage() {
             </div>
           </section>
         }
-        after={
-          <>
-            <LocalSearchSlot />
-            <section className="section" aria-labelledby="geo-faq-title">
-              <div className="container narrow">
-                <SectionHead kicker="FAQ" title="GEO 常見問題" id="geo-faq-title" />
-                <FaqList faqs={GEO_FAQ} />
-              </div>
-            </section>
-          </>
-        }
+        after={<LocalSearchSlot />}
+        extraFaqs={GEO_FAQ}
       />
     </>
   );

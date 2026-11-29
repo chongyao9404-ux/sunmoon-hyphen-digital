@@ -45,7 +45,7 @@ export function SiteFooter() {
                 {p.display}
               </a>
             ))}
-            <a href={LINE_HREF}>LINE 官方帳號</a>
+            <a href={LINE_HREF}>LINE 官方帳號{SITE.lineUrl ? "" : "（準備中）"}</a>
             <span>服務地區：{SITE.areaServed}</span>
           </address>
         </div>

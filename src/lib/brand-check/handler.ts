@@ -1,5 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
+import { SERVICES } from "../content";
 import { encryptJson, hashIdentifier, loadKey } from "./crypto";
 import { parseBrandCheck, type FieldErrors } from "./schema";
 import { getStore, isProductionLike, type SubmissionStore } from "./store";
@@ -109,7 +110,13 @@ export async function handleBrandCheck(req: Request, deps: Deps = {}): Promise<R
     }
 
     const createdAt = now().toISOString();
-    await store.save({ id: randomUUID(), createdAt, enc: encryptJson({ ...parsed.data, createdAt }, key) });
+    const record = {
+      ...parsed.data,
+      // 匯出時直接顯示服務名稱
+      interests: parsed.data.interests.map((k) => SERVICES[k].title),
+      createdAt,
+    };
+    await store.save({ id: randomUUID(), createdAt, enc: encryptJson(record, key) });
   } catch (err) {
     // 不記錄任何個人資料，只記錄錯誤類型
     console.error("[brand-check] 儲存失敗", err instanceof Error ? err.message : "unknown");

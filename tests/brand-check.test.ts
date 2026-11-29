@@ -75,6 +75,15 @@ describe("表單驗證", () => {
     const r = parseBrandCheck({ ...valid, needs: "字".repeat(1501) });
     expect(r.ok).toBe(false);
   });
+  it("想了解的服務只接受既有項目並去除重複", () => {
+    const ok = parseBrandCheck({ ...valid, interests: ["geo", "geo", "video"] });
+    expect(ok.ok && ok.data.interests).toEqual(["geo", "video"]);
+    const bad = parseBrandCheck({ ...valid, interests: ["hack"] });
+    expect(bad.ok).toBe(false);
+    if (!bad.ok) expect(bad.errors.interests).toBeTruthy();
+    const none = parseBrandCheck(valid);
+    expect(none.ok && none.data.interests).toEqual([]);
+  });
   it("陷阱欄位有值時標記為機器人", () => {
     const r = parseBrandCheck({ ...valid, website: "spam" });
     expect(r.ok && r.bot).toBe(true);
@@ -107,6 +116,14 @@ describe("收件 API", () => {
     expect(JSON.stringify(rec)).not.toContain("王小明");
     expect(JSON.stringify(rec)).not.toContain("203.0.113.9");
     expect(decryptJson<typeof valid>(rec.enc, KEY).storeName).toBe("日月咖啡");
+  });
+  it("儲存時把服務代碼轉成名稱", async () => {
+    const store = memStore();
+    await handleBrandCheck(req({ ...valid, interests: ["geo", "social"] }), { env: prodEnv, store });
+    expect(decryptJson<{ interests: string[] }>(store.saved[0].enc, KEY).interests).toEqual([
+      "GEO 與 AI 搜尋曝光",
+      "社群廣告投放",
+    ]);
   });
   it("跨站送出被拒絕", async () => {
     const store = memStore();
@@ -156,6 +173,23 @@ describe("收件 API", () => {
     const store = memStore();
     expect((await handleBrandCheck(req("not json"), { env: prodEnv, store })).status).toBe(400);
     expect((await handleBrandCheck(req("x".repeat(20000)), { env: prodEnv, store })).status).toBe(413);
+  });
+});
+
+describe("表單開通狀態", () => {
+  it("本機開發一律可用；正式環境需金鑰與 Upstash", async () => {
+    const { isBrandCheckOnline } = await import("@/lib/brand-check/status");
+    expect(isBrandCheckOnline({ NODE_ENV: "development" })).toBe(true);
+    expect(isBrandCheckOnline({ NODE_ENV: "production" })).toBe(false);
+    expect(isBrandCheckOnline({ VERCEL: "1", BRAND_CHECK_ENCRYPTION_KEY: KEY_B64 })).toBe(false);
+    expect(
+      isBrandCheckOnline({
+        VERCEL: "1",
+        BRAND_CHECK_ENCRYPTION_KEY: KEY_B64,
+        UPSTASH_REDIS_REST_URL: "https://x.upstash.io",
+        UPSTASH_REDIS_REST_TOKEN: "t",
+      }),
+    ).toBe(true);
   });
 });
 

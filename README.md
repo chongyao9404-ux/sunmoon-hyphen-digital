@@ -9,12 +9,16 @@
 ## 網站架構
 
 ```
-/                    品牌首頁（定位、GEO 主打、服務、流程、對象、免費品牌健檢表單、FAQ）
-├─ /geo-ai-search    GEO 與 AI 搜尋曝光（主打）
-├─ /consulting       網路行銷顧問
-├─ /market-research  市場調查與競品分析
-├─ /ad-design        廣告設計（海報、DM、短影音、品牌形象）
-├─ /performance      成效分析
+/                    品牌首頁（定位、GEO 主打、八大服務、流程、對象、免費品牌健檢表單、FAQ）
+├─ 八大核心服務
+│  ├─ /geo-ai-search    GEO 與 AI 搜尋曝光（主打）
+│  ├─ /consulting       網路行銷顧問
+│  ├─ /market-research  市場調查與競品分析
+│  ├─ /brand-design     品牌形象設計
+│  ├─ /ad-design        廣告設計（海報、DM、活動宣傳）
+│  ├─ /short-video      短影音行銷
+│  ├─ /social-ads       社群廣告投放
+│  └─ /performance      成效分析
 ├─ /cases            客戶案例（佔位，noindex，需客戶同意後公開）
 ├─ /faq              常見問題
 ├─ /contact          聯絡我們 + LINE 諮詢 + 表單
@@ -22,7 +26,7 @@
 └─ /privacy          隱私權政策（個資法告知事項初稿）
 
 /api/brand-check     表單收件 API
-/robots.txt /sitemap.xml /llms.txt   搜尋引擎與 AI 搜尋用檔案
+/robots.txt /sitemap.xml /llms.txt /manifest.webmanifest
 ```
 
 ## 重要檔案
@@ -53,7 +57,8 @@
 2. 防機器人陷阱欄位 + 限流（同一來源每小時 5 次、每日 12 次；全站每日 500 次）。
 3. 以 **AES-256-GCM 加密**後才儲存；儲存服務只看得到密文，也不儲存原始 IP。
 4. 正式環境存放於 **Upstash Redis**；本機開發則寫入 `.data/`（不會提交到 Git）。
-5. 正式環境若未設定金鑰或儲存服務，表單會**拒絕收件**，並請訪客改用電話／LINE，不會默默遺失資料。
+5. 正式環境若未設定金鑰或儲存服務，表單頁面會**直接顯示「線上申請功能尚未開通」**並停用送出按鈕，請訪客改用電話／LINE；API 也會拒絕收件，不會默默遺失資料。
+6. 表單狀態在**建置時**判斷：在 Vercel 新增或修改環境變數後，需要重新部署（Redeploy）才會生效。
 
 **查看表單資料**（在自己的電腦執行，會輸出可用 Excel 開啟的 CSV）：
 
@@ -81,9 +86,23 @@ npm run lint && npm run typecheck && npm run build
 | `BRAND_CHECK_ENCRYPTION_KEY` | 執行 `npm run keygen` 產生；**請另外備份**，遺失後無法解密 |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis（或 Vercel Marketplace 的 `KV_REST_API_*`） |
 
+## 移轉為獨立儲存庫
+
+目前程式放在 `chongyao9404-ux/smartbite` 的 `sunmoon-digital/` 資料夾。要移到獨立儲存庫 `sunmoon-digital`（保留歷史、不影響原儲存庫）：
+
+1. 在 GitHub 建立**空白**儲存庫 `sunmoon-digital`（不要勾選 README／.gitignore／License）。
+2. 在 smartbite 儲存庫根目錄執行：
+
+```bash
+bash sunmoon-digital/scripts/export-standalone.sh https://github.com/chongyao9404-ux/sunmoon-digital.git
+```
+
+腳本只會在暫存資料夾操作，不會修改 smartbite 的任何分支。移轉後在 Vercel 匯入新儲存庫時，**Root Directory 留空（使用根目錄）**。
+
 ## 文案原則
 
 - 不出現保證排名、保證曝光或保證營收等文字。
 - 在首頁、服務頁、FAQ 與健檢區說明「以公開資料與客戶提供資訊為基礎提供建議」（`DATA_BASIS_NOTE`）。
-- 不公開價格。
+- 不公開價格、不放 Google 地圖與未確認的營業地址。
+- 尚未開通的功能（LINE 官方帳號、線上表單）在畫面上明確標示「準備中／尚未開通」。
 - Google 地圖相關內容先不主動強調，版位已預留（`FEATURES.localSearch`）。

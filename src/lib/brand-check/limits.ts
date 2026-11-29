@@ -7,5 +7,5 @@ export const LIMITS = {
   needs: 1500,
 } as const;
 
-export type FieldKey = "name" | "storeName" | "contact" | "links" | "needs" | "consent";
+export type FieldKey = "name" | "storeName" | "contact" | "links" | "needs" | "interests" | "consent";
 export type FieldErrors = Partial<Record<FieldKey, string>>;

@@ -1775,3 +1775,135 @@ textarea {
     width: min(92vw, 380px);
   }
 }
+.mini-title.center {
+  margin-top: 44px;
+  text-align: center;
+}
+.geo-fit {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.geo-fit li {
+  position: relative;
+  padding: 16px 18px 16px 44px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+.geo-fit li::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 22px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  box-shadow: 0 0 10px rgba(229, 184, 76, 0.7);
+}
+@media (max-width: 700px) {
+  .geo-fit {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────── 表單：服務複選、未開通狀態 ───────── */
+.form-fieldset {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.form-fieldset:disabled {
+  opacity: 0.55;
+}
+.interests {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.interests legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.interest-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip-check {
+  position: relative;
+  cursor: pointer;
+}
+.chip-check input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.chip-check span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 185, 235, 0.28);
+  background: rgba(4, 10, 29, 0.45);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    color 0.15s;
+}
+.chip-check input:checked + span {
+  border-color: var(--gold-300);
+  background: rgba(229, 184, 76, 0.16);
+  color: var(--gold-200);
+}
+.chip-check input:checked + span::before {
+  content: "✓";
+  margin-right: 6px;
+  font-weight: 800;
+}
+.chip-check input:focus-visible + span {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 2px;
+}
+.form-offline {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(229, 184, 76, 0.1);
+  color: var(--gold-200);
+  font-size: 0.94rem;
+}
+.form-offline-title {
+  margin-bottom: 4px;
+  font-weight: 800;
+  color: var(--white);
+}
+.form-offline a {
+  color: var(--gold-300);
+  font-weight: 700;
+}
+.btn-soon {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(6, 18, 48, 0.12);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
