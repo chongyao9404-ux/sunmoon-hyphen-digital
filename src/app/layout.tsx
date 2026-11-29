@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { JsonLd } from "@/components/ui";
 import { SERVICES, SERVICE_ORDER } from "@/lib/content";
-import { absoluteUrl, LINE_HREF, SITE } from "@/lib/site";
+import { absoluteUrl, AREA_LD, LINE_HREF, SITE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -50,7 +50,7 @@ const orgLd = {
       logo: absoluteUrl("/icon.png"),
       image: absoluteUrl("/brand/og-image.jpg"),
       telephone: SITE.phones.map((p) => p.tel),
-      areaServed: { "@type": "Country", name: SITE.areaServed },
+      areaServed: AREA_LD,
       knowsAbout: ["生成式引擎優化（GEO）", "AI 搜尋曝光", "網路行銷顧問", "市場調查", "競品分析", "廣告設計", "短影音", "品牌形象", "成效分析"],
       ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
       hasOfferCatalog: {

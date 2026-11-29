@@ -33,7 +33,8 @@ export const SITE = {
   lineUrl: (process.env.NEXT_PUBLIC_LINE_URL?.trim() || null) as string | null,
   /** 社群與商家檔案網址（填入後會自動加入 JSON-LD 的 sameAs，協助 AI 辨識品牌） */
   sameAs: [] as string[],
-  areaServed: "台灣",
+  /** 服務地區（頁面、結構化資料與 llms.txt 共用） */
+  areaServed: ["高雄市", "台中市"] as string[],
   lastUpdated: "2026-11-29",
 } as const;
 
@@ -47,6 +48,11 @@ export const FEATURES = {
   /** 客戶案例：取得客戶書面同意並填入真實內容前，維持 false（頁面顯示整理中，且不被搜尋引擎收錄） */
   casesPublished: false,
 } as const;
+
+export const AREA_TEXT = SITE.areaServed.join("、");
+
+/** 結構化資料用的服務地區 */
+export const AREA_LD = SITE.areaServed.map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "Country", name: "台灣" } }));
 
 export const LINE_HREF = SITE.lineUrl ?? "/contact#line";
 

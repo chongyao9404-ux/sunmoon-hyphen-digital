@@ -6,7 +6,7 @@ import { LogoFull } from "@/components/Logo";
 import { ICON_BY_SLUG } from "@/components/ServicePage";
 import { ContactButtons, CtaBand, DataBasisNote, FaqList, JsonLd, SectionHead, CheckList, faqLd } from "@/components/ui";
 import { AUDIENCES, FAQS, JOURNEY, PILLARS, PROCESS, SERVICES, SERVICE_ORDER } from "@/lib/content";
-import { SITE } from "@/lib/site";
+import { AREA_TEXT, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -57,6 +57,7 @@ export default function HomePage() {
           <div className="statement-card">
             <h2 id="about-title">日月數位行銷是誰？</h2>
             <blockquote>{SITE.positioning}</blockquote>
+            <p className="statement-area">服務地區：{AREA_TEXT}</p>
             <ul className="pillars">
               {PILLARS.map((p) => (
                 <li key={p.key} className="pillar">
