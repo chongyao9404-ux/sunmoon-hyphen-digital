@@ -40,14 +40,24 @@ describe("robots.txt", () => {
     expect(SEARCH_BOTS).toEqual(expect.arrayContaining(["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Googlebot", "Bingbot", "Applebot"]));
     expect(r.sitemap).toBe("https://www.sunmoon.example/sitemap.xml");
   });
-  it("AI_TRAINING=off 只封鎖訓練爬蟲，不影響搜尋爬蟲", () => {
-    const r = buildRobots({ SITE_INDEXING: "on", AI_TRAINING: "off" });
+  it("預設封鎖訓練爬蟲，但不影響搜尋爬蟲", () => {
+    const r = buildRobots({ SITE_INDEXING: "on" });
     const rules = Array.isArray(r.rules) ? r.rules : [r.rules];
     const training = rules.find((x) => Array.isArray(x.userAgent) && x.userAgent.includes("GPTBot"));
     const search = rules.find((x) => Array.isArray(x.userAgent) && x.userAgent.includes("OAI-SearchBot"));
     expect(training?.disallow).toBe("/");
     expect(search?.allow).toBe("/");
     expect(TRAINING_BOTS).not.toContain("OAI-SearchBot");
+  });
+});
+
+describe("訓練爬蟲開關", () => {
+  it("設定 AI_TRAINING=on 才允許訓練爬蟲", () => {
+    const r = buildRobots({ SITE_INDEXING: "on", AI_TRAINING: "on" });
+    const rules = Array.isArray(r.rules) ? r.rules : [r.rules];
+    const training = rules.find((x) => Array.isArray(x.userAgent) && x.userAgent.includes("GPTBot"));
+    expect(training?.allow).toBe("/");
+    expect(training?.disallow).toBe("/api/");
   });
 });
 

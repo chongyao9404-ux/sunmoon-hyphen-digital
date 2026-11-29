@@ -43,7 +43,7 @@
 | 上線前與預覽部署全面 noindex（robots、meta、X-Robots-Tag） | ✅ |
 | 結構化資料：Organization、WebSite、Service、FAQPage、BreadcrumbList、ContactPage | ✅ |
 | llms.txt、manifest | ✅ |
-| 決定是否允許 AI 訓練爬蟲（預設允許；`AI_TRAINING=off` 可關閉） | 👤 |
+| AI 訓練爬蟲（GPTBot、ClaudeBot、Google-Extended、Applebot-Extended、CCBot）預設不允許；日後可設 `AI_TRAINING=on` 開放 | ✅ |
 | 上線後：Google Search Console、Bing Webmaster Tools 驗證網域並提交 sitemap | ⏳ |
 | 上線後：用 Rich Results Test 檢查結構化資料 | ⏳ |
 

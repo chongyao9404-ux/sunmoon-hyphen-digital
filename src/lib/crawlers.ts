@@ -15,7 +15,7 @@ type Env = Record<string, string | undefined>;
  * - Bingbot：Bing 搜尋（Microsoft Copilot 的網路搜尋使用 Bing 索引）。
  * - Applebot：Siri、Spotlight、Safari 搜尋（support.apple.com/119829）。
  *
- * 模型訓練用途（與搜尋曝光無關，屬於品牌方的選擇；預設允許，可用 AI_TRAINING=off 關閉）：
+ * 模型訓練用途（與搜尋曝光無關，屬於品牌方的選擇；預設不允許，設定 AI_TRAINING=on 才開放）：
  * - GPTBot（OpenAI）、ClaudeBot（Anthropic）、
  * - Google-Extended（robots.txt 產品標記，不是獨立爬蟲，不影響 Google 搜尋排名與收錄）、
  * - Applebot-Extended（不爬網頁，只決定 Applebot 抓到的資料能否用於訓練，不影響搜尋）、
@@ -27,8 +27,9 @@ type Env = Record<string, string | undefined>;
 export const SEARCH_BOTS = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Googlebot", "Bingbot", "Applebot"];
 export const TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot"];
 
+/** 訓練用途爬蟲預設不允許；明確設定 AI_TRAINING=on 才開放 */
 export function aiTrainingAllowed(env: Env = process.env): boolean {
-  return env.AI_TRAINING?.trim().toLowerCase() !== "off";
+  return env.AI_TRAINING?.trim().toLowerCase() === "on";
 }
 
 export function buildRobots(env: Env = process.env): MetadataRoute.Robots {

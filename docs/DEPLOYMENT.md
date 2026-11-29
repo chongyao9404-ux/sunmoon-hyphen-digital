@@ -48,7 +48,7 @@
 | `SITE_INDEXING` | **驗收通過前不設定**；正式上線時設 `on` | 不設定 | 預覽部署一律不收錄 |
 | `NEXT_PUBLIC_LINE_URL` | 選填（預設暫用連結） | 同 | 只接受 line.me / lin.ee |
 | `NEXT_PUBLIC_LINE_OFFICIAL` | 確認為官方帳號後設 `1` | 同 | 未設定時顯示「LINE 諮詢」 |
-| `AI_TRAINING` | 選填（`off` 只封鎖訓練爬蟲） | — | 不影響 AI 搜尋曝光 |
+| `AI_TRAINING` | 選填：預設不允許訓練爬蟲；設 `on` 才開放 | — | 不影響 AI 搜尋曝光（搜尋爬蟲一律允許） |
 | `BRAND_CHECK_ENCRYPTION_KEY` | 🔒 Sensitive，`npm run keygen` 產生 | 建議另一組 | 遺失後無法解密 |
 | `UPSTASH_REDIS_REST_URL` | 🔒 | 建議另一個資料庫 | 必須 https |
 | `UPSTASH_REDIS_REST_TOKEN` | 🔒 Sensitive | 同上 | 網站使用可寫入 Token |
