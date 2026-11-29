@@ -1,40 +1,89 @@
-# 日月數位行銷 SunMoon Digital 官網（GEO 優化版）
+# 日月數位行銷 SunMoon Digital 官方網站
 
-純靜態網站（HTML／CSS／少量 JavaScript），不需要建置，可直接放到任何主機：Vercel、Netlify、GitHub Pages 或一般虛擬主機。
+繁體中文官方網站，主打 **GEO 與 AI 搜尋曝光**。核心定位：
 
-## 檔案
+> 我們不只是幫您製作廣告，而是站在經營者的角度，透過市場調查、品牌設計與 AI 搜尋曝光，協助找出經營與行銷問題，讓更多潛在客戶認識、找到您，並增加消費機會。
 
-| 檔案 | 用途 |
+技術：Next.js 16（App Router，全站靜態產生）、TypeScript、zod；無資料庫會員系統。
+
+## 網站架構
+
+```
+/                    品牌首頁（定位、GEO 主打、服務、流程、對象、免費品牌健檢表單、FAQ）
+├─ /geo-ai-search    GEO 與 AI 搜尋曝光（主打）
+├─ /consulting       網路行銷顧問
+├─ /market-research  市場調查與競品分析
+├─ /ad-design        廣告設計（海報、DM、短影音、品牌形象）
+├─ /performance      成效分析
+├─ /cases            客戶案例（佔位，noindex，需客戶同意後公開）
+├─ /faq              常見問題
+├─ /contact          聯絡我們 + LINE 諮詢 + 表單
+├─ /brand-check      免費品牌健檢
+└─ /privacy          隱私權政策（個資法告知事項初稿）
+
+/api/brand-check     表單收件 API
+/robots.txt /sitemap.xml /llms.txt   搜尋引擎與 AI 搜尋用檔案
+```
+
+## 重要檔案
+
+| 位置 | 內容 |
 | --- | --- |
-| `index.html` | 單頁官網：首頁、品牌定義、服務、什麼是 GEO、適用對象、合作流程、常見問題、聯絡 |
-| `styles.css` / `main.js` | 樣式（手機優先）與選單、捲動淡入效果 |
-| `assets/` | 品牌圖、社群分享圖（`og-image.jpg`，1200×630）、網站圖示 |
-| `robots.txt` | 允許 Google 與 GPTBot、ClaudeBot、PerplexityBot 等 AI 爬蟲讀取 |
-| `sitemap.xml` | 網站地圖 |
-| `llms.txt` | 給 AI 讀的品牌摘要（GEO 新標準） |
+| `src/lib/site.ts` | 品牌名稱、電話、LINE 連結、網址、功能開關（`FEATURES`） |
+| `src/lib/content.ts` | 全站文案：服務內容、FAQ、流程、適用對象、資料基礎說明 |
+| `src/lib/brand-check/` | 表單驗證、加密、儲存、限流 |
+| `src/components/LocalSearchSlot.tsx` | **預留**：Google 地圖／在地搜尋說明（目前關閉） |
+| `public/brand/` | 由原始 Logo 去背的標誌、字標、完整 Logo，以及社群分享圖 |
+| `brand-source/` | Logo 原始檔與去背腳本（不會公開於網站） |
 
-## 網站有哪些 GEO 設計
+## Logo 使用
 
-1. **答案優先**：首頁一開始就用一段話回答「日月數位行銷是什麼？」，方便 AI 直接引用。
-2. **結構化資料（JSON-LD）**：`Organization`＋`ProfessionalService`、`WebSite`、四項 `Service`、`FAQPage`，內容和畫面文字一致。
-3. **問答式內容**：6 題常見問題，同時寫在畫面與 `FAQPage` 標記裡。
-4. **名稱與電話一致**：品牌名稱與兩支電話在頁首、內文、頁尾、JSON-LD、llms.txt 完全相同。
-5. **歡迎 AI 爬蟲**：`robots.txt` 明確允許各家 AI 搜尋爬蟲，並提供 `llms.txt`。
-6. **標示更新日期**：頁尾與 llms.txt 都有「最後更新」日期。
+所有 Logo 圖檔都取自官方 Logo 原始檔（`brand-source/logo-original.png`），只做去背與裁切，未重新繪製：
 
-## 上線前必做（目前是佔位內容）
+- `logo-emblem.png`：金色太陽 + 銀色月亮（導覽列、頁尾、網站圖示）
+- `logo-wordmark.png`：「日月數位行銷 SUNMOON DIGITAL」字標
+- `logo-full.png`：完整直式 Logo（含標語，首頁主視覺）
+- `src/app/favicon.ico`、`icon.png`、`apple-icon.png`：瀏覽器與手機圖示
 
-- [ ] **網域**：把所有檔案中的 `https://www.example.com` 換成正式網址
-      （`grep -rl "www.example.com" . | xargs sed -i 's#https://www.example.com#https://你的網域#g'`）。
-- [ ] **LINE**：把 `@your-line-id` 換成官方帳號 ID，並將 QR Code 圖檔放到 `assets/`，取代 `index.html` 中的 `.qr-slot` 區塊。
-- [ ] **地址／營業時間**（如有實體據點）：補到頁尾與 JSON-LD（`address`、`openingHours`），並與 Google 商家檔案一致。
-- [ ] **社群連結**：在 JSON-LD 加上 `sameAs`（FB 粉專、IG、Google 商家檔案網址），可大幅提升 AI 辨識品牌。
-- [ ] 更新內容時，記得同步修改 `index.html` 可見文字、JSON-LD、`llms.txt` 與「最後更新」日期。
-- [ ] 上線後用 [Rich Results Test](https://search.google.com/test/rich-results) 檢查結構化資料，並在 Google Search Console 提交 `sitemap.xml`。
+去背版本是為深藍背景設計，請勿放在白色背景上使用（月亮為白銀色）。若日後取得設計師提供的向量原始檔（AI/SVG），建議替換成向量版本。
 
-## 本機預覽
+## 免費品牌健檢表單：資料如何保存
+
+1. 伺服器端驗證欄位（長度限制、清除控制字元），並檢查來源網域。
+2. 防機器人陷阱欄位 + 限流（同一來源每小時 5 次、每日 12 次；全站每日 500 次）。
+3. 以 **AES-256-GCM 加密**後才儲存；儲存服務只看得到密文，也不儲存原始 IP。
+4. 正式環境存放於 **Upstash Redis**；本機開發則寫入 `.data/`（不會提交到 Git）。
+5. 正式環境若未設定金鑰或儲存服務，表單會**拒絕收件**，並請訪客改用電話／LINE，不會默默遺失資料。
+
+**查看表單資料**（在自己的電腦執行，會輸出可用 Excel 開啟的 CSV）：
 
 ```bash
-cd sunmoon-digital
-python3 -m http.server 8000   # 開啟 http://localhost:8000
+BRAND_CHECK_ENCRYPTION_KEY=... UPSTASH_REDIS_REST_URL=... UPSTASH_REDIS_REST_TOKEN=... \
+  npm run submissions:export > 品牌健檢.csv
 ```
+
+## 開發與部署
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev          # http://localhost:3000
+npm test             # 表單安全測試
+npm run lint && npm run typecheck && npm run build
+```
+
+部署到 Vercel：Root Directory 設為 `sunmoon-digital`，並在環境變數設定：
+
+| 變數 | 說明 |
+| --- | --- |
+| `SITE_URL` | 正式網址，例如 `https://www.example.tw` |
+| `NEXT_PUBLIC_LINE_URL` | LINE 官方帳號加好友連結 |
+| `BRAND_CHECK_ENCRYPTION_KEY` | 執行 `npm run keygen` 產生；**請另外備份**，遺失後無法解密 |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis（或 Vercel Marketplace 的 `KV_REST_API_*`） |
+
+## 文案原則
+
+- 不出現保證排名、保證曝光或保證營收等文字。
+- 在首頁、服務頁、FAQ 與健檢區說明「以公開資料與客戶提供資訊為基礎提供建議」（`DATA_BASIS_NOTE`）。
+- 不公開價格。
+- Google 地圖相關內容先不主動強調，版位已預留（`FEATURES.localSearch`）。
