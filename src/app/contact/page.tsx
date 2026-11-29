@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BrandCheckForm } from "@/components/BrandCheckForm";
 import { Icon, LineGlyph } from "@/components/Icon";
 import { JsonLd, PageHero, breadcrumbLd } from "@/components/ui";
-import { AREA_TEXT, pageMeta, SITE } from "@/lib/site";
+import { pageMeta, SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "/contact",
@@ -42,7 +42,6 @@ export default function ContactPage() {
             </span>
             <h2>電話諮詢</h2>
             <p>直接來電，與我們聊聊您的需求。</p>
-            <p>服務地區：{AREA_TEXT}</p>
             {SITE.phones.map((p) => (
               <a key={p.tel} href={`tel:${p.tel}`} className="phone-link">
                 <Icon name="phone" />

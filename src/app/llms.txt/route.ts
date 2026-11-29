@@ -1,6 +1,6 @@
 import { AUDIENCES, DATA_BASIS_NOTE, FAQS, PROCESS, SERVICES, SERVICE_ORDER } from "@/lib/content";
 import { PUBLIC_ROUTES } from "@/lib/routes";
-import { absoluteUrl, AREA_TEXT, SITE } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -15,7 +15,7 @@ export function GET() {
     "",
     `- 名稱：${SITE.name}（英文：${SITE.nameEn}）`,
     `- 標語：${SITE.slogan}`,
-    `- 服務地區：${AREA_TEXT}`,
+    `- 服務地區：${SITE.areaServed}`,
     `- 電話：${SITE.phones.map((p) => p.display).join("、")}`,
     `- 官方網站：${absoluteUrl("/")}`,
     "",

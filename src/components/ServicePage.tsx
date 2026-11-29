@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SERVICES, SERVICE_ORDER, type ServiceDetail } from "@/lib/content";
-import { absoluteUrl, AREA_LD } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 import { Icon, type IconName } from "./Icon";
 import { breadcrumbLd, CheckList, CtaBand, DataBasisNote, JsonLd, PageHero, SectionHead } from "./ui";
 
@@ -38,7 +38,7 @@ export function ServicePage({
           description: service.lead,
           url: absoluteUrl(service.slug),
           provider: { "@id": absoluteUrl("/#org") },
-          areaServed: AREA_LD,
+          areaServed: SITE.areaServed,
         }}
       />
       <JsonLd data={breadcrumbLd([{ name: service.title, path: service.slug }])} />

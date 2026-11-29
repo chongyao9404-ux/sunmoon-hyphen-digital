@@ -29,7 +29,7 @@
 
 | 位置 | 內容 |
 | --- | --- |
-| `src/lib/site.ts` | 品牌名稱、電話、服務地區（高雄市、台中市）、LINE 連結、網址、功能開關（`FEATURES`） |
+| `src/lib/site.ts` | 品牌名稱、電話、LINE 連結、網址、功能開關（`FEATURES`） |
 | `src/lib/content.ts` | 全站文案：服務內容、FAQ、流程、適用對象、資料基礎說明 |
 | `src/lib/brand-check/` | 表單驗證、加密、儲存、限流 |
 | `src/components/LocalSearchSlot.tsx` | **預留**：Google 地圖／在地搜尋說明（目前關閉） |

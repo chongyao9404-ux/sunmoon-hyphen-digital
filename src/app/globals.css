@@ -1775,9 +1775,3 @@ textarea {
     width: min(92vw, 380px);
   }
 }
-.statement-area {
-  margin-top: 12px;
-  color: var(--gold-200);
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
-}
