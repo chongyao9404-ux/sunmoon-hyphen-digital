@@ -1,0 +1,32 @@
+# 日月數位行銷 SunMoon Digital
+# 歡迎一般搜尋引擎與 AI 搜尋引擎讀取本站（GEO：讓 AI 能引用正確的品牌資訊）
+
+User-agent: *
+Allow: /
+
+# AI 搜尋與回答引擎
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.example.com/sitemap.xml
