@@ -316,3 +316,30 @@ export const SERVICES: Record<ServiceKey, ServiceDetail> = {
     deliverables: ["定期成效報告", "關鍵指標說明", "AI 搜尋呈現追蹤紀錄", "下一階段調整建議"],
   },
 };
+
+/** 首頁「為什麼選擇我們」：只寫做法與原則，不寫無法證明的數字或成果 */
+export const WHY_US = [
+  {
+    icon: "consulting",
+    title: "站在經營者的角度",
+    text: "先了解您的產品、顧客與預算，再決定行銷要做什麼，而不是一開始就推銷廣告方案。",
+  },
+  {
+    icon: "research",
+    title: "先診斷，再執行",
+    text: "以市場調查、競品分析與 AI 搜尋檢測找出問題，每一項建議都說明依據。",
+  },
+  {
+    icon: "ai",
+    title: "主打 GEO 與 AI 搜尋曝光",
+    text: "在顧客開始問 AI 的時代，協助整理品牌資訊，讓 AI 能正確認識並介紹您。",
+  },
+  {
+    icon: "shield",
+    title: "透明、不誇大",
+    text: "不保證排名或營收；廣告費由您直接支付給平台，成效定期回報、看得懂。",
+  },
+] as const;
+
+/** 首頁信任重點（Hero 下方） */
+export const TRUST_POINTS = ["免費品牌健檢，無合作義務", "以公開資料與您提供的資訊為依據", "不誇大、不保證排名，每一步說清楚"];

@@ -5,12 +5,68 @@ import { SERVICES, SERVICE_ORDER } from "./content";
  * 頁面文字、結構化資料（JSON-LD）、sitemap 與 llms.txt 都從這裡讀取，避免資訊不一致。
  */
 
-function resolveSiteUrl(): string {
-  const explicit = process.env.SITE_URL?.trim();
-  if (explicit) return explicit.replace(/\/+$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercel) return `https://${vercel}`;
+type Env = Record<string, string | undefined>;
+
+/**
+ * 正式網址（canonical、sitemap、結構化資料使用）。
+ * 優先順序：SITE_URL → Vercel 正式網域（VERCEL_PROJECT_PRODUCTION_URL）→ 本機。
+ * 預覽部署也會指向正式網域，避免搜尋引擎把預覽網址當成正本。
+ */
+export function resolveSiteUrl(env: Env = process.env): string {
+  const explicit = env.SITE_URL?.trim();
+  if (explicit) {
+    try {
+      const u = new URL(explicit);
+      if (u.protocol === "https:" || u.hostname === "localhost") return u.origin;
+    } catch {
+      /* 格式錯誤時改用下一個來源 */
+    }
+  }
+  const vercel = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercel) return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
   return "http://localhost:3000";
+}
+
+/**
+ * 是否允許搜尋引擎收錄。
+ * 上線前保護：必須在「正式環境」明確設定 SITE_INDEXING=on 才開放收錄；
+ * 預覽部署（VERCEL_ENV=preview）一律不收錄。
+ */
+export function resolveIndexable(env: Env = process.env): boolean {
+  if (env.VERCEL_ENV && env.VERCEL_ENV !== "production") return false;
+  return env.SITE_INDEXING?.trim().toLowerCase() === "on";
+}
+
+export interface LineContact {
+  url: string;
+  /** 是否為已確認的 LINE 官方帳號（未確認前不得標示為官方帳號） */
+  official: boolean;
+  /** 一般稱呼，例如頁尾、聯絡頁標題 */
+  label: string;
+  /** 行動按鈕文字 */
+  cta: string;
+}
+
+/** 目前使用中的暫用 LINE 諮詢連結（可用 NEXT_PUBLIC_LINE_URL 替換） */
+export const DEFAULT_LINE_URL = "https://line.me/ti/p/tjZq5Y4nw6";
+const LINE_HOSTS = new Set(["line.me", "lin.ee", "page.line.me"]);
+
+export function resolveLine(env: Env = process.env): LineContact | null {
+  const raw = env.NEXT_PUBLIC_LINE_URL?.trim() || DEFAULT_LINE_URL;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" || !LINE_HOSTS.has(url.hostname)) return null;
+  const official = env.NEXT_PUBLIC_LINE_OFFICIAL?.trim() === "1";
+  return {
+    url: url.toString(),
+    official,
+    label: official ? "LINE 官方帳號" : "LINE 諮詢",
+    cta: official ? "立即加入 LINE 官方帳號" : "LINE 線上諮詢",
+  };
 }
 
 export const SITE = {
@@ -18,22 +74,19 @@ export const SITE = {
   nameEn: "SunMoon Digital",
   slogan: "讓品牌發光・讓世界看見",
   url: resolveSiteUrl(),
+  indexable: resolveIndexable(),
   locale: "zh-Hant-TW",
   /** 核心定位（首頁與結構化資料使用） */
   positioning:
     "我們不只是幫您製作廣告，而是站在經營者的角度，透過市場調查、品牌設計與 AI 搜尋曝光，協助找出經營與行銷問題，讓更多潛在客戶認識、找到您，並增加消費機會。",
   description:
-    "日月數位行銷（SunMoon Digital）是站在經營者角度的數位行銷顧問團隊，提供 GEO 與 AI 搜尋曝光、網路行銷顧問、市場調查與競品分析、廣告設計與成效分析服務。",
+    "日月數位行銷（SunMoon Digital）是站在經營者角度的數位行銷顧問團隊，提供 GEO 與 AI 搜尋曝光、網路行銷顧問、市場調查與競品分析、品牌形象設計、廣告設計、短影音行銷、社群廣告投放與成效分析八大服務。",
   phones: [
     { display: "0909-589-030", tel: "+886909589030" },
     { display: "0988-698-230", tel: "+886988698230" },
   ],
-  /**
-   * LINE 官方帳號加好友連結。
-   * TODO：開通後填入，例如 "https://line.me/R/ti/p/@xxxxxxx"；未設定時按鈕會導向聯絡頁的 LINE 區塊。
-   */
-  lineUrl: (process.env.NEXT_PUBLIC_LINE_URL?.trim() || null) as string | null,
-  /** 社群與商家檔案網址（填入後會自動加入 JSON-LD 的 sameAs，協助 AI 辨識品牌） */
+  line: resolveLine(),
+  /** 已確認的官方社群與商家檔案網址（填入後會自動加入 JSON-LD 的 sameAs，協助 AI 辨識品牌） */
   sameAs: [] as string[],
   areaServed: "台灣",
   lastUpdated: "2026-11-29",
@@ -50,7 +103,9 @@ export const FEATURES = {
   casesPublished: false,
 } as const;
 
-export const LINE_HREF = SITE.lineUrl ?? "/contact#line";
+export const LINE_HREF = SITE.line?.url ?? "/contact#line";
+export const LINE_LABEL = SITE.line?.label ?? "LINE 諮詢";
+export const LINE_CTA = SITE.line?.cta ?? "LINE 線上諮詢";
 
 export interface NavItem {
   href: string;

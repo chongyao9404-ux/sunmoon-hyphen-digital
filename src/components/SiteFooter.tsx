@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LINE_HREF, MAIN_NAV, SERVICE_NAV, SITE } from "@/lib/site";
+import { LINE_HREF, LINE_LABEL, MAIN_NAV, SERVICE_NAV, SITE } from "@/lib/site";
 import { LogoHorizontal } from "./Logo";
 
 export function SiteFooter() {
@@ -45,7 +45,9 @@ export function SiteFooter() {
                 {p.display}
               </a>
             ))}
-            <a href={LINE_HREF}>LINE 官方帳號{SITE.lineUrl ? "" : "（準備中）"}</a>
+            <a href={LINE_HREF} target="_blank" rel="noopener noreferrer">
+              {LINE_LABEL}
+            </a>
             <span>服務地區：{SITE.areaServed}</span>
           </address>
         </div>

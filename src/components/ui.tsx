@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { DATA_BASIS_NOTE, type Faq } from "@/lib/content";
-import { absoluteUrl, LINE_HREF, SITE } from "@/lib/site";
+import { absoluteUrl, LINE_CTA, LINE_HREF, SITE } from "@/lib/site";
 import { Icon, LineGlyph } from "./Icon";
 
 /** JSON-LD 結構化資料（跳脫 < 避免 XSS） */
@@ -94,10 +94,9 @@ export function ContactButtons({ center = false }: { center?: boolean }) {
         立即諮詢・立即聯繫我們
         <Icon name="arrow" className="btn-icon" />
       </Link>
-      <a href={LINE_HREF} className="btn btn-white" {...(SITE.lineUrl ? { rel: "noopener", target: "_blank" } : {})}>
+      <a href={LINE_HREF} className="btn btn-white" {...(SITE.line ? { rel: "noopener noreferrer", target: "_blank" } : {})}>
         <LineGlyph className="btn-line-glyph" />
-        立即加入 LINE 官方帳號
-        {SITE.lineUrl ? null : <span className="btn-soon">準備中</span>}
+        {LINE_CTA}
       </a>
     </div>
   );
@@ -111,7 +110,7 @@ export function CtaBand({ title = "讓更多潛在客戶認識您、找到您", 
           <h2 id="cta-title">{title}</h2>
           <p>
             {text ??
-              "先從了解您的經營現況開始。歡迎來電、加入 LINE 官方帳號，或申請免費品牌健檢，我們會以公開資料與您提供的資訊，整理初步觀察與建議。"}
+              "先從了解您的經營現況開始。歡迎來電、透過 LINE 諮詢，或申請免費品牌健檢，我們會以公開資料與您提供的資訊，整理初步觀察與建議。"}
           </p>
           <p className="cta-phones">
             {SITE.phones.map((p) => (

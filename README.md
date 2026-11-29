@@ -58,7 +58,8 @@
 3. 以 **AES-256-GCM 加密**後才儲存；儲存服務只看得到密文，也不儲存原始 IP。
 4. 正式環境存放於 **Upstash Redis**；本機開發則寫入 `.data/`（不會提交到 Git）。
 5. 正式環境若未設定金鑰或儲存服務，表單頁面會**直接顯示「線上申請功能尚未開通」**並停用送出按鈕，請訪客改用電話／LINE；API 也會拒絕收件，不會默默遺失資料。
-6. 表單狀態在**建置時**判斷：在 Vercel 新增或修改環境變數後，需要重新部署（Redeploy）才會生效。
+6. 最多保留 5,000 筆，超過時自動刪除最舊資料；可依當事人請求用 `npm run submissions:delete` 刪除單筆（見 docs/DEPLOYMENT.md）。
+7. 表單狀態在**建置時**判斷：在 Vercel 新增或修改環境變數後，需要重新部署（Redeploy）才會生效。
 
 **查看表單資料**（在自己的電腦執行，會輸出可用 Excel 開啟的 CSV）：
 
@@ -77,14 +78,12 @@ npm test             # 表單安全測試
 npm run lint && npm run typecheck && npm run build
 ```
 
-部署到 Vercel：Root Directory 設為 `sunmoon-digital`，並在環境變數設定：
+部署、環境變數與上線前驗收請見：
 
-| 變數 | 說明 |
-| --- | --- |
-| `SITE_URL` | 正式網址，例如 `https://www.example.tw` |
-| `NEXT_PUBLIC_LINE_URL` | LINE 官方帳號加好友連結 |
-| `BRAND_CHECK_ENCRYPTION_KEY` | 執行 `npm run keygen` 產生；**請另外備份**，遺失後無法解密 |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis（或 Vercel Marketplace 的 `KV_REST_API_*`） |
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)：GitHub 獨立儲存庫移轉、Vercel 專案設定、環境變數、Upstash、管理者資料作業
+- [`docs/LAUNCH-CHECKLIST.md`](docs/LAUNCH-CHECKLIST.md)：上線前驗收清單
+
+重要開關：`SITE_INDEXING=on` 才允許搜尋引擎收錄（驗收通過前不要設定）；LINE 連結可用 `NEXT_PUBLIC_LINE_URL` 替換，確認為官方帳號後才設定 `NEXT_PUBLIC_LINE_OFFICIAL=1`。
 
 ## 移轉為獨立儲存庫
 
@@ -104,5 +103,5 @@ bash sunmoon-digital/scripts/export-standalone.sh https://github.com/chongyao940
 - 不出現保證排名、保證曝光或保證營收等文字。
 - 在首頁、服務頁、FAQ 與健檢區說明「以公開資料與客戶提供資訊為基礎提供建議」（`DATA_BASIS_NOTE`）。
 - 不公開價格、不放 Google 地圖與未確認的營業地址。
-- 尚未開通的功能（LINE 官方帳號、線上表單）在畫面上明確標示「準備中／尚未開通」。
+- 尚未開通的功能（線上表單）在畫面上明確標示「尚未開通」；LINE 未確認為官方帳號前只標示「LINE 諮詢」。
 - Google 地圖相關內容先不主動強調，版位已預留（`FEATURES.localSearch`）。

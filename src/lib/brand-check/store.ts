@@ -23,6 +23,8 @@ export interface SubmissionStore {
 }
 
 export const LIST_KEY = "sunmoon:brand-check:submissions";
+/** 最多保留的筆數（超過時自動刪除最舊的資料，避免無限累積個資） */
+export const MAX_RECORDS = 5000;
 
 type Env = Record<string, string | undefined>;
 
@@ -59,7 +61,10 @@ function upstashStore(cfg: { url: string; token: string }, fetchImpl: typeof fet
   return {
     kind: "upstash",
     async save(record) {
-      await pipeline([["LPUSH", LIST_KEY, JSON.stringify(record)]]);
+      await pipeline([
+        ["LPUSH", LIST_KEY, JSON.stringify(record)],
+        ["LTRIM", LIST_KEY, 0, MAX_RECORDS - 1],
+      ]);
     },
     async hit(key, limit, windowSec) {
       const k = `sunmoon:rl:${key}`;

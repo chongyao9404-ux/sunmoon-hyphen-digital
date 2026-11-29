@@ -46,8 +46,8 @@ if (url && token) {
   lines = (await readFile(".data/brand-check.jsonl", "utf8").catch(() => "")).split("\n").filter(Boolean).reverse();
 }
 
-const cols = ["createdAt", "name", "storeName", "contact", "links", "interests", "needs"];
-const header = ["送出時間", "姓名", "店家／品牌名稱", "聯絡方式", "網址或社群連結", "想了解的服務", "需求說明"];
+const cols = ["id", "createdAt", "name", "storeName", "contact", "links", "interests", "needs"];
+const header = ["資料編號", "送出時間", "姓名", "店家／品牌名稱", "聯絡方式", "網址或社群連結", "想了解的服務", "需求說明"];
 const esc = (v) => {
   let s = String(v ?? "");
   if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // 防止試算表公式注入
@@ -58,7 +58,7 @@ let failed = 0;
 for (const line of lines) {
   try {
     const rec = JSON.parse(line);
-    const data = decrypt(rec.enc, key ?? DEV_KEY);
+    const data = { id: rec.id, ...decrypt(rec.enc, key ?? DEV_KEY) };
     out.push(cols.map((c) => esc(Array.isArray(data[c]) ? data[c].join("、") : data[c])).join(","));
   } catch {
     failed += 1;

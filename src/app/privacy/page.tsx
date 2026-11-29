@@ -55,7 +55,7 @@ export default function PrivacyPage() {
                 <a href={`tel:${p.tel}`}>{p.display}</a>
               </span>
             ))}
-            ，或透過 LINE 官方帳號與我們聯繫。
+            ，或透過 LINE 與我們聯繫。
           </p>
 
           <h2>六、不提供資料的影響</h2>

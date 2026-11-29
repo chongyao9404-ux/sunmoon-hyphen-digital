@@ -5,8 +5,8 @@ import { Icon } from "@/components/Icon";
 import { LogoFull } from "@/components/Logo";
 import { SERVICE_ICON } from "@/components/ServicePage";
 import { ContactButtons, CtaBand, DataBasisNote, FaqList, JsonLd, SectionHead, CheckList, faqLd } from "@/components/ui";
-import { AUDIENCES, FAQS, JOURNEY, PILLARS, PROCESS, SERVICES, SERVICE_ORDER } from "@/lib/content";
-import { SITE } from "@/lib/site";
+import { AUDIENCES, FAQS, JOURNEY, PILLARS, PROCESS, SERVICES, SERVICE_ORDER, TRUST_POINTS, WHY_US } from "@/lib/content";
+import { LINE_CTA, LINE_HREF, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -38,12 +38,14 @@ export default function HomePage() {
               ，協助找出經營與行銷問題，讓更多潛在客戶認識、找到您，並增加消費機會。
             </p>
             <ContactButtons />
-            <p className="hero-sub">
-              想先了解現況？
-              <Link href="#brand-check" className="text-link">
-                申請免費品牌健檢
-              </Link>
-            </p>
+            <ul className="trust-points" aria-label="服務承諾">
+              {TRUST_POINTS.map((t) => (
+                <li key={t}>
+                  <Icon name="check" />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="hero-visual">
             <LogoFull className="hero-logo" />
@@ -183,8 +185,31 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── 為什麼選擇日月 ── */}
+      <section className="section section-alt" aria-labelledby="why-title">
+        <div className="container">
+          <SectionHead
+            kicker="WHY SUNMOON"
+            title="為什麼選擇日月數位行銷"
+            lead="我們相信好的行銷，來自對生意的理解，而不是華麗的承諾。"
+            id="why-title"
+          />
+          <ul className="why-grid">
+            {WHY_US.map((w) => (
+              <li key={w.title} className="why-card">
+                <span className="icon-ring">
+                  <Icon name={w.icon} />
+                </span>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ── 合作流程 ── */}
-      <section className="section section-alt" aria-labelledby="process-title">
+      <section className="section" aria-labelledby="process-title">
         <div className="container">
           <SectionHead kicker="HOW WE WORK" title="合作流程" lead="先了解，再診斷，最後才執行。" id="process-title" />
           <ol className="process">
@@ -200,7 +225,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 適用對象 ── */}
-      <section className="section" aria-labelledby="audience-title">
+      <section className="section section-alt" aria-labelledby="audience-title">
         <div className="container">
           <SectionHead
             kicker="WHO WE HELP"
@@ -218,6 +243,47 @@ export default function HomePage() {
                 <p>{a.text}</p>
               </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 諮詢入口 ── */}
+      <section className="section" aria-labelledby="start-title">
+        <div className="container">
+          <SectionHead
+            kicker="GET STARTED"
+            title="三種方式，開始與我們聊聊"
+            lead="選擇您最方便的方式。初次諮詢與品牌健檢都不收費。"
+            id="start-title"
+          />
+          <ul className="start-grid">
+            <li className="start-card featured-start">
+              <span className="start-tag">推薦</span>
+              <h3>免費品牌健檢</h3>
+              <p>留下店家名稱與網址，我們先檢視您在網路與 AI 搜尋中的呈現，整理初步觀察。</p>
+              <Link href="#brand-check" className="btn btn-gold btn-sm">
+                填寫健檢申請
+              </Link>
+            </li>
+            <li className="start-card">
+              <h3>電話諮詢</h3>
+              <p>直接來電，和我們聊聊目前遇到的狀況。</p>
+              <div className="start-phones">
+                {SITE.phones.map((p) => (
+                  <a key={p.tel} href={`tel:${p.tel}`} className="start-phone">
+                    <Icon name="phone" />
+                    {p.display}
+                  </a>
+                ))}
+              </div>
+            </li>
+            <li className="start-card">
+              <h3>LINE 線上諮詢</h3>
+              <p>傳訊息告訴我們店家名稱與需求，方便又快速。</p>
+              <a href={LINE_HREF} className="btn btn-white btn-sm" target="_blank" rel="noopener noreferrer">
+                {LINE_CTA}
+              </a>
+            </li>
           </ul>
         </div>
       </section>

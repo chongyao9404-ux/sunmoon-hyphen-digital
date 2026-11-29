@@ -3,12 +3,13 @@ import Link from "next/link";
 import { BrandCheckForm } from "@/components/BrandCheckForm";
 import { Icon, LineGlyph } from "@/components/Icon";
 import { JsonLd, PageHero, breadcrumbLd } from "@/components/ui";
-import { pageMeta, SITE } from "@/lib/site";
+import { LineQr } from "@/components/LineQr";
+import { LINE_LABEL, pageMeta, SITE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "/contact",
   "聯絡我們與 LINE 諮詢",
-  "來電、加入 LINE 官方帳號或填寫免費品牌健檢表單，與日月數位行銷聯繫，規劃專屬行銷方案。",
+  "來電、透過 LINE 諮詢或填寫免費品牌健檢表單，與日月數位行銷聯繫，規劃專屬行銷方案。",
 );
 
 export default function ContactPage() {
@@ -54,21 +55,18 @@ export default function ContactPage() {
             <span className="icon-ring">
               <Icon name="chat" />
             </span>
-            <h2>LINE 官方帳號</h2>
-            <p>加入好友，隨時傳訊息詢問。</p>
-            {/* TODO：替換為官方 LINE QR Code 圖檔 */}
-            <div className="qr-slot" role="img" aria-label="LINE 官方帳號 QR Code（準備中）">
-              QR Code
-              <br />
-              準備中
-            </div>
-            {SITE.lineUrl ? (
-              <a href={SITE.lineUrl} className="btn btn-white btn-sm" target="_blank" rel="noopener">
-                <LineGlyph className="btn-line-glyph" />
-                立即加入 LINE 官方帳號
-              </a>
+            <h2>{LINE_LABEL}</h2>
+            {SITE.line ? (
+              <>
+                <p>掃描 QR Code 或點下方按鈕，直接傳訊息詢問。</p>
+                <LineQr url={SITE.line.url} label={SITE.line.label} />
+                <a href={SITE.line.url} className="btn btn-white btn-sm" target="_blank" rel="noopener noreferrer">
+                  <LineGlyph className="btn-line-glyph" />
+                  {SITE.line.cta}
+                </a>
+              </>
             ) : (
-              <p className="field-hint">LINE 官方帳號即將開通，目前請先來電或填寫表單。</p>
+              <p className="field-hint">LINE 諮詢連結設定中，目前請先來電或填寫表單。</p>
             )}
           </div>
 

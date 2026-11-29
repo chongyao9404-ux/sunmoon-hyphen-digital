@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
+  // 上線前與預覽部署不允許收錄（正式上線時設定 SITE_INDEXING=on）
+  robots: SITE.indexable
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" } }
+    : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
@@ -89,9 +93,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Icon name="phone" />
             來電諮詢
           </a>
-          <a href={LINE_HREF}>
+          <a href={LINE_HREF} target="_blank" rel="noopener noreferrer">
             <LineGlyph />
-            {SITE.lineUrl ? "LINE 諮詢" : "LINE 準備中"}
+            LINE 諮詢
           </a>
           <Link href="/brand-check" className="mb-primary">
             免費健檢
