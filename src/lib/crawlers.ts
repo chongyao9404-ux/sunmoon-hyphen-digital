@@ -32,20 +32,26 @@ export function aiTrainingAllowed(env: Env = process.env): boolean {
   return env.AI_TRAINING?.trim().toLowerCase() === "on";
 }
 
-export function buildRobots(env: Env = process.env): MetadataRoute.Robots {
+/**
+ * cms：後台設定（申請開放收錄、申請允許訓練爬蟲）。必須「環境變數」與「後台設定」同時開啟才生效。
+ */
+export function buildRobots(
+  env: Env = process.env,
+  cms: { indexingRequested: boolean; aiTrainingRequested: boolean } = { indexingRequested: true, aiTrainingRequested: true },
+): MetadataRoute.Robots {
   const siteUrl = resolveSiteUrl(env);
   const sitemap = `${siteUrl}/sitemap.xml`;
 
   // 上線前、預覽部署：全面禁止收錄
-  if (!resolveIndexable(env)) {
+  if (!resolveIndexable(env) || !cms.indexingRequested) {
     return { rules: [{ userAgent: "*", disallow: "/" }], sitemap };
   }
 
   const rules: MetadataRoute.Robots["rules"] = [
-    { userAgent: "*", allow: "/", disallow: "/api/" },
-    { userAgent: SEARCH_BOTS, allow: "/", disallow: "/api/" },
-    aiTrainingAllowed(env)
-      ? { userAgent: TRAINING_BOTS, allow: "/", disallow: "/api/" }
+    { userAgent: "*", allow: "/", disallow: ["/api/", "/admin"] },
+    { userAgent: SEARCH_BOTS, allow: "/", disallow: ["/api/", "/admin"] },
+    aiTrainingAllowed(env) && cms.aiTrainingRequested
+      ? { userAgent: TRAINING_BOTS, allow: "/", disallow: ["/api/", "/admin"] }
       : { userAgent: TRAINING_BOTS, disallow: "/" },
   ];
   return { rules, sitemap };

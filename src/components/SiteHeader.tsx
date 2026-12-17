@@ -3,10 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { MAIN_NAV, SERVICE_NAV } from "@/lib/site";
+
+export interface NavItem {
+  href: string;
+  label: string;
+  desc?: string;
+}
 
 /** 導覽列（手機版可展開）。Logo 由伺服器端元件傳入，避免圖片進入用戶端 bundle。 */
-export function SiteHeader({ logo }: { logo: ReactNode }) {
+export function SiteHeader({
+  logo,
+  services: SERVICE_NAV,
+  main: MAIN_NAV,
+  cta,
+}: {
+  logo: ReactNode;
+  services: NavItem[];
+  main: NavItem[];
+  cta: { label: string; href: string };
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
@@ -28,7 +43,7 @@ export function SiteHeader({ logo }: { logo: ReactNode }) {
   }, [open]);
 
   const isActive = (href: string) => pathname === href;
-  const serviceActive = SERVICE_NAV.some((s) => pathname.startsWith(s.href));
+  const serviceActive = SERVICE_NAV.some((s) => pathname === s.href);
 
   return (
     <header className="site-header">
@@ -55,6 +70,7 @@ export function SiteHeader({ logo }: { logo: ReactNode }) {
 
         <nav id="site-nav" className={`site-nav${open ? " open" : ""}`} aria-label="主要選單">
           <ul className="nav-list">
+            {SERVICE_NAV.length ? (
             <li className={`nav-group${serviceActive ? " active" : ""}`}>
               <span className="nav-group-label">服務項目</span>
               <ul className="nav-sub">
@@ -68,6 +84,7 @@ export function SiteHeader({ logo }: { logo: ReactNode }) {
                 ))}
               </ul>
             </li>
+            ) : null}
             {MAIN_NAV.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="nav-link" aria-current={isActive(n.href) ? "page" : undefined}>
@@ -75,11 +92,13 @@ export function SiteHeader({ logo }: { logo: ReactNode }) {
                 </Link>
               </li>
             ))}
-            <li className="nav-cta">
-              <Link href="/brand-check" className="btn btn-gold btn-sm">
-                免費品牌健檢
-              </Link>
-            </li>
+            {cta.label && cta.href ? (
+              <li className="nav-cta">
+                <Link href={cta.href} className="btn btn-gold btn-sm">
+                  {cta.label}
+                </Link>
+              </li>
+            ) : null}
           </ul>
         </nav>
       </div>

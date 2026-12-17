@@ -43,3 +43,6 @@ next-env.d.ts
 
 # 本機表單資料（開發用）
 /.data/
+
+# CMS 本機開發上傳的媒體檔
+/public/uploads/

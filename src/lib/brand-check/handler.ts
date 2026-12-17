@@ -1,6 +1,5 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { SERVICES } from "../content";
 import { encryptJson, hashIdentifier, loadKey } from "./crypto";
 import { parseBrandCheck, type FieldErrors } from "./schema";
 import { getStore, isProductionLike, type SubmissionStore } from "./store";
@@ -21,6 +20,8 @@ const FALLBACK = "表單暫時無法送出，請直接來電或透過 LINE 與�
 type Env = Record<string, string | undefined>;
 
 interface Deps {
+  /** 服務代稱 → 服務名稱（匯出時直接顯示服務名稱） */
+  serviceTitles?: Record<string, string>;
   env?: Env;
   store?: SubmissionStore | null;
   now?: () => Date;
@@ -113,7 +114,7 @@ export async function handleBrandCheck(req: Request, deps: Deps = {}): Promise<R
     const record = {
       ...parsed.data,
       // 匯出時直接顯示服務名稱
-      interests: parsed.data.interests.map((k) => SERVICES[k].title),
+      interests: parsed.data.interests.map((k) => deps.serviceTitles?.[k] ?? k),
       createdAt,
     };
     await store.save({ id: randomUUID(), createdAt, enc: encryptJson(record, key) });

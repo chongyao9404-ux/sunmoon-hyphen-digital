@@ -1,14 +1,13 @@
-import { FEATURES } from "@/lib/site";
+import { getSiteData } from "@/lib/cms/site-data";
 import { Icon } from "./Icon";
 import { SectionHead } from "./ui";
 
 /**
- * 【預留版位】Google 地圖／在地搜尋優化說明。
- * 第一版不主動強調：FEATURES.localSearch 為 false 時不顯示任何內容。
- * 未來開放時，將 src/lib/site.ts 的 FEATURES.localSearch 改為 true，並視需要調整以下文案。
+ * Google 地圖／在地搜尋優化說明（預留版位）。
+ * 由後台「維護模式與功能開關 → 顯示 Google 地圖／在地搜尋說明」控制，預設不顯示。
  */
-export function LocalSearchSlot() {
-  if (!FEATURES.localSearch) return null;
+export async function LocalSearchSlot() {
+  if (!(await getSiteData()).operations.localSearch) return null;
   return (
     <section className="section" id="local-search" aria-labelledby="local-title">
       <div className="container narrow">

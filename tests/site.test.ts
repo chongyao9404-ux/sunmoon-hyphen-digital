@@ -57,7 +57,7 @@ describe("訓練爬蟲開關", () => {
     const rules = Array.isArray(r.rules) ? r.rules : [r.rules];
     const training = rules.find((x) => Array.isArray(x.userAgent) && x.userAgent.includes("GPTBot"));
     expect(training?.allow).toBe("/");
-    expect(training?.disallow).toBe("/api/");
+    expect(training?.disallow).toEqual(["/api/", "/admin"]);
   });
 });
 

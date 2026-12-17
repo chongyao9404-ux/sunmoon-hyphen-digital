@@ -1,53 +1,57 @@
-import { AUDIENCES, DATA_BASIS_NOTE, FAQS, PROCESS, SERVICES, SERVICE_ORDER } from "@/lib/content";
-import { PUBLIC_ROUTES } from "@/lib/routes";
-import { absoluteUrl, SITE } from "@/lib/site";
+import { getPosts, getSiteData } from "@/lib/cms/site-data";
+import { absoluteUrl } from "@/lib/site";
 
-export const dynamic = "force-static";
+export const revalidate = 300;
 
-/** llms.txt：提供給 AI 搜尋引擎的品牌摘要（內容與網站頁面一致） */
-export function GET() {
+/** llms.txt：提供給 AI 搜尋引擎的品牌摘要（內容來自 CMS，與網站頁面一致） */
+export async function GET() {
+  const data = await getSiteData();
+  const { site, contact, geo } = data;
+  const home = data.home as { audiences?: { items?: { title: string; text: string }[] }; process?: { items?: { title: string; text: string }[] } };
+  const posts = await getPosts();
   const lines = [
-    `# ${SITE.name} ${SITE.nameEn}`,
+    `# ${site.name} ${site.nameEn}`,
     "",
-    `> ${SITE.positioning}`,
+    `> ${site.positioning}`,
     "",
     "## 基本資料",
     "",
-    `- 名稱：${SITE.name}（英文：${SITE.nameEn}）`,
-    `- 標語：${SITE.slogan}`,
-    `- 服務地區：${SITE.areaServed}`,
-    `- 電話：${SITE.phones.map((p) => p.display).join("、")}`,
+    `- 名稱：${site.name}（英文：${site.nameEn}）`,
+    ...(geo.alternateNames.length ? [`- 別名：${geo.alternateNames.join("、")}`] : []),
+    `- 標語：${site.slogan}`,
+    `- 服務地區：${contact.areaServed}`,
+    `- 電話：${contact.phones.map((p) => p.display).join("、")}`,
+    ...(contact.email ? [`- Email：${contact.email}`] : []),
     `- 官方網站：${absoluteUrl("/")}`,
+    ...data.social.links.filter((l) => l.sameAs).map((l) => `- ${l.label || l.platform}：${l.url}`),
     "",
+    ...(geo.llmsIntro.trim() ? [geo.llmsIntro.trim(), ""] : []),
     "## 服務項目",
     "",
-    ...SERVICE_ORDER.map((k) => `- [${SERVICES[k].title}](${absoluteUrl(SERVICES[k].slug)})：${SERVICES[k].short}`),
+    ...data.services.map((s) => `- [${s.title}](${absoluteUrl(s.path)})：${s.short}`),
     `- [免費品牌健檢](${absoluteUrl("/brand-check")})：檢視公開可查到的品牌資訊與 AI 搜尋中的品牌描述，整理初步觀察與改善方向（不收費）。`,
     "",
     "## 適合對象",
     "",
-    ...AUDIENCES.map((a) => `- ${a.title}：${a.text}`),
+    ...(home.audiences?.items ?? []).map((a) => `- ${a.title}：${a.text}`),
     "",
     "## 合作流程",
     "",
-    ...PROCESS.map((p, i) => `${i + 1}. ${p.title}：${p.text}`),
+    ...(home.process?.items ?? []).map((p, i) => `${i + 1}. ${p.title}：${p.text}`),
     "",
     "## 服務原則",
     "",
-    `- ${DATA_BASIS_NOTE}`,
-    "- 不公開價格，依需求規劃專屬方案後報價。",
+    `- ${String(data.pages.dataBasisNote ?? "")}`,
+    ...geo.principles.map((p) => `- ${p}`),
     "",
     "## 常見問題",
     "",
-    ...FAQS.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
-    "## 網站頁面",
-    "",
-    ...PUBLIC_ROUTES.map((r) => `- [${r.title}](${absoluteUrl(r.path)})`),
-    "",
-    `最後更新：${SITE.lastUpdated}`,
+    ...data.faqs.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    ...(posts.length ? ["## 最新消息", "", ...posts.slice(0, 20).map((p) => `- [${p.title}](${absoluteUrl(`/news/${p.slug}`)})`), ""] : []),
+    `最後更新：${site.lastUpdated}`,
     "",
   ];
   return new Response(lines.join("\n"), {
-    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300" },
   });
 }

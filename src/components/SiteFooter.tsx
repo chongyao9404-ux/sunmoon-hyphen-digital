@@ -1,63 +1,90 @@
 import Link from "next/link";
-import { LINE_HREF, LINE_LABEL, MAIN_NAV, SERVICE_NAV, SITE } from "@/lib/site";
+import { getSiteData } from "@/lib/cms/site-data";
+import { lineContact } from "@/lib/cms/view";
 import { LogoHorizontal } from "./Logo";
 
-export function SiteFooter() {
+const SOCIAL_LABEL: Record<string, string> = {
+  facebook: "Facebook",
+  instagram: "Instagram",
+  line: "LINE",
+  youtube: "YouTube",
+  threads: "Threads",
+  tiktok: "TikTok",
+  google: "Google 商家檔案",
+  other: "社群",
+};
+
+export async function SiteFooter() {
+  const data = await getSiteData();
+  const line = lineContact(data);
+  const { site, contact, navigation } = data;
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
           <LogoHorizontal className="footer-logo" />
-          <p className="footer-slogan">{SITE.slogan}</p>
-          <p className="footer-desc">站在經營者角度，透過市場調查、品牌設計與 AI 搜尋曝光，讓更多潛在客戶認識、找到您。</p>
+          <p className="footer-slogan">{site.slogan}</p>
+          <p className="footer-desc">{navigation.footerDesc}</p>
+          {data.social.links.length ? (
+            <ul className="footer-social" aria-label="社群連結">
+              {data.social.links.map((l) => (
+                <li key={l.url}>
+                  <a href={l.url} target="_blank" rel="noopener noreferrer">
+                    {l.label || SOCIAL_LABEL[l.platform] || "社群"}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
-        <nav aria-label="服務項目" className="footer-col">
-          <p className="footer-title">服務項目</p>
-          <ul>
-            {SERVICE_NAV.map((s) => (
-              <li key={s.href}>
-                <Link href={s.href}>{s.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {data.services.length ? (
+          <nav aria-label="服務項目" className="footer-col">
+            <p className="footer-title">服務項目</p>
+            <ul>
+              {data.services.map((s) => (
+                <li key={s.path}>
+                  <Link href={s.path}>{s.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
         <nav aria-label="網站導覽" className="footer-col">
           <p className="footer-title">網站導覽</p>
           <ul>
-            <li>
-              <Link href="/brand-check">免費品牌健檢</Link>
-            </li>
-            {MAIN_NAV.map((n) => (
-              <li key={n.href}>
+            {navigation.footerLinks.map((n) => (
+              <li key={`${n.href}-${n.label}`}>
                 <Link href={n.href}>{n.label}</Link>
               </li>
             ))}
-            <li>
-              <Link href="/privacy">隱私權政策</Link>
-            </li>
           </ul>
         </nav>
         <div className="footer-col">
           <p className="footer-title">聯絡我們</p>
           <address>
-            {SITE.phones.map((p) => (
+            {contact.phones.map((p) => (
               <a key={p.tel} href={`tel:${p.tel}`}>
                 {p.display}
               </a>
             ))}
-            <a href={LINE_HREF} target="_blank" rel="noopener noreferrer">
-              {LINE_LABEL}
-            </a>
-            <span>服務地區：{SITE.areaServed}</span>
+            {line ? (
+              <a href={line.url} target="_blank" rel="noopener noreferrer">
+                {line.label}
+              </a>
+            ) : null}
+            {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : null}
+            {contact.address ? <span>{contact.address}</span> : null}
+            {contact.hours ? <span>服務時間：{contact.hours}</span> : null}
+            <span>服務地區：{contact.areaServed}</span>
           </address>
         </div>
       </div>
       <div className="container footer-bottom">
         <p>
-          © {new Date(SITE.lastUpdated).getFullYear()} {SITE.name} {SITE.nameEn}
+          © {new Date(site.lastUpdated).getFullYear() || new Date().getFullYear()} {site.name} {site.nameEn}
         </p>
         <p>
-          最後更新：<time dateTime={SITE.lastUpdated}>{SITE.lastUpdated}</time>
+          最後更新：<time dateTime={site.lastUpdated}>{site.lastUpdated}</time>
         </p>
       </div>
     </footer>

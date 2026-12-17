@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { SERVICE_ORDER } from "../content";
 import { LIMITS, type FieldErrors } from "./limits";
 
 export { LIMITS, type FieldErrors };
@@ -37,8 +36,8 @@ export const brandCheckSchema = z.object({
   needs: text("需求說明", LIMITS.needs, 5),
   /** 想了解的服務（選填，可複選） */
   interests: z
-    .array(z.enum(SERVICE_ORDER, { error: "服務項目不正確" }))
-    .max(SERVICE_ORDER.length)
+    .array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "服務項目不正確").max(80, "服務項目不正確"), { error: "服務項目不正確" })
+    .max(20)
     .optional()
     .default([])
     .transform((v) => Array.from(new Set(v))),

@@ -76,9 +76,9 @@ describe("表單驗證", () => {
     expect(r.ok).toBe(false);
   });
   it("想了解的服務只接受既有項目並去除重複", () => {
-    const ok = parseBrandCheck({ ...valid, interests: ["geo", "geo", "video"] });
-    expect(ok.ok && ok.data.interests).toEqual(["geo", "video"]);
-    const bad = parseBrandCheck({ ...valid, interests: ["hack"] });
+    const ok = parseBrandCheck({ ...valid, interests: ["geo-ai-search", "geo-ai-search", "advertising"] });
+    expect(ok.ok && ok.data.interests).toEqual(["geo-ai-search", "advertising"]);
+    const bad = parseBrandCheck({ ...valid, interests: ["<script>"] });
     expect(bad.ok).toBe(false);
     if (!bad.ok) expect(bad.errors.interests).toBeTruthy();
     const none = parseBrandCheck(valid);
@@ -119,10 +119,14 @@ describe("收件 API", () => {
   });
   it("儲存時把服務代碼轉成名稱", async () => {
     const store = memStore();
-    await handleBrandCheck(req({ ...valid, interests: ["geo", "social"] }), { env: prodEnv, store });
+    await handleBrandCheck(req({ ...valid, interests: ["geo-ai-search", "advertising"] }), {
+      env: prodEnv,
+      store,
+      serviceTitles: { "geo-ai-search": "GEO 生成式引擎優化", advertising: "廣告投放" },
+    });
     expect(decryptJson<{ interests: string[] }>(store.saved[0].enc, KEY).interests).toEqual([
-      "GEO 與 AI 搜尋曝光",
-      "社群廣告投放",
+      "GEO 生成式引擎優化",
+      "廣告投放",
     ]);
   });
   it("跨站送出被拒絕", async () => {
