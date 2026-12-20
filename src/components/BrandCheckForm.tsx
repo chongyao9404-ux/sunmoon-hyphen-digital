@@ -1,5 +1,5 @@
 import { isBrandCheckOnline } from "@/lib/brand-check/status";
-import { SERVICES, SERVICE_ORDER } from "@/lib/content";
+import { INQUIRY_KEYS, inquiryTitle } from "@/lib/brand-check/interests";
 import { LINE_HREF, SITE } from "@/lib/site";
 import { BrandCheckFormClient } from "./BrandCheckFormClient";
 
@@ -9,7 +9,7 @@ export function BrandCheckForm({ compact = false }: { compact?: boolean }) {
     <BrandCheckFormClient
       compact={compact}
       online={isBrandCheckOnline()}
-      services={SERVICE_ORDER.map((k) => ({ key: k, title: SERVICES[k].title }))}
+      services={INQUIRY_KEYS.map((key) => ({ key, title: inquiryTitle(key) }))}
       phones={SITE.phones.map((p) => ({ display: p.display, tel: p.tel }))}
       lineHref={LINE_HREF}
     />

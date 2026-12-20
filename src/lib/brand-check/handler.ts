@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { SERVICES } from "../content";
+import { inquiryTitle } from "./interests";
 import { encryptJson, hashIdentifier, loadKey } from "./crypto";
 import { parseBrandCheck, type FieldErrors } from "./schema";
 import { getStore, isProductionLike, type SubmissionStore } from "./store";
@@ -113,7 +113,7 @@ export async function handleBrandCheck(req: Request, deps: Deps = {}): Promise<R
     const record = {
       ...parsed.data,
       // 匯出時直接顯示服務名稱
-      interests: parsed.data.interests.map((k) => SERVICES[k].title),
+      interests: parsed.data.interests.map(inquiryTitle),
       createdAt,
     };
     await store.save({ id: randomUUID(), createdAt, enc: encryptJson(record, key) });

@@ -119,10 +119,11 @@ describe("收件 API", () => {
   });
   it("儲存時把服務代碼轉成名稱", async () => {
     const store = memStore();
-    await handleBrandCheck(req({ ...valid, interests: ["geo", "social"] }), { env: prodEnv, store });
+    await handleBrandCheck(req({ ...valid, interests: ["geo", "social", "website-production"] }), { env: prodEnv, store });
     expect(decryptJson<{ interests: string[] }>(store.saved[0].enc, KEY).interests).toEqual([
       "GEO 與 AI 搜尋曝光",
       "社群廣告投放",
+      "網頁製作",
     ]);
   });
   it("跨站送出被拒絕", async () => {
