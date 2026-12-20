@@ -40,6 +40,7 @@ export function SiteFooter() {
         <div className="footer-col">
           <p className="footer-title">聯絡我們</p>
           <address>
+            <span>高雄市旗山區（個人工作室）</span>
             {SITE.phones.map((p) => (
               <a key={p.tel} href={`tel:${p.tel}`}>
                 {p.display}
