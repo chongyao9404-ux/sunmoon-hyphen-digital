@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { inquiryTitle } from "./interests";
+import { getInquiryNotifier } from "./notify";
 import { encryptJson, hashIdentifier, loadKey } from "./crypto";
 import { parseBrandCheck, type FieldErrors } from "./schema";
 import { getStore, isProductionLike, type SubmissionStore } from "./store";
@@ -24,6 +25,7 @@ interface Deps {
   env?: Env;
   store?: SubmissionStore | null;
   now?: () => Date;
+  notify?: ((submissionId: string) => Promise<void>) | null;
 }
 
 function json(body: BrandCheckResponse, status: number): Response {
@@ -95,6 +97,7 @@ export async function handleBrandCheck(req: Request, deps: Deps = {}): Promise<R
     return json({ ok: false, code: "UNAVAILABLE", message: FALLBACK }, 503);
   }
 
+  const submissionId = randomUUID();
   try {
     const ipKey = hashIdentifier(clientIp(req), key);
     const day = now().toISOString().slice(0, 10);
@@ -116,12 +119,19 @@ export async function handleBrandCheck(req: Request, deps: Deps = {}): Promise<R
       interests: parsed.data.interests.map(inquiryTitle),
       createdAt,
     };
-    await store.save({ id: randomUUID(), createdAt, enc: encryptJson(record, key) });
+    await store.save({ id: submissionId, createdAt, enc: encryptJson(record, key) });
   } catch (err) {
     // 不記錄任何個人資料，只記錄錯誤類型
     console.error("[brand-check] 儲存失敗", err instanceof Error ? err.message : "unknown");
     return json({ ok: false, code: "UNAVAILABLE", message: FALLBACK }, 503);
   }
 
+  const notify = deps.notify === undefined ? getInquiryNotifier(env) : deps.notify;
+  if (notify) {
+    try { await notify(submissionId); }
+    catch { console.error("[brand-check] 收件已保存；新申請通知未確認送出"); }
+  } else if (env.BRAND_CHECK_NOTIFY_EMAIL === "on") {
+    console.error("[brand-check] 收件已保存；新申請通知設定不完整");
+  }
   return json({ ok: true }, 200);
 }

@@ -107,6 +107,25 @@ describe("加密", () => {
 });
 
 describe("收件 API", () => {
+  it("只有確認儲存成功才提醒；提醒失敗不影響已儲存的申請", async () => {
+    const store = memStore();
+    const attempts: string[] = [];
+    const notify = async (id: string) => {
+      expect(store.saved.map((record) => record.id)).toContain(id);
+      attempts.push(id);
+      throw Error("mock mail provider unavailable");
+    };
+    const deps = {env:prodEnv, store, notify};
+    expect((await handleBrandCheck(req({ ...valid, consent:false }), deps)).status).toBe(422);
+    expect((await handleBrandCheck(req({ ...valid, website:"bot" }), deps)).status).toBe(200);
+    expect(attempts).toHaveLength(0);
+    expect((await handleBrandCheck(req(valid), { ...deps, store:{ ...store, save:async()=>{throw Error("mock storage unavailable");} } })).status).toBe(503);
+    expect(attempts).toHaveLength(0);
+    expect((await handleBrandCheck(req(valid), deps)).status).toBe(200);
+    expect(attempts).toHaveLength(1);
+    expect(store.saved).toHaveLength(1);
+  });
+
   it("合法送出：只儲存密文", async () => {
     const store = memStore();
     const res = await handleBrandCheck(req(valid), { env: prodEnv, store });
