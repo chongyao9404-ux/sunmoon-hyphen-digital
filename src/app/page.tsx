@@ -9,11 +9,13 @@ import { AUDIENCES, FAQS, JOURNEY, PILLARS, PROCESS, SERVICES, SERVICE_ORDER, TR
 import { LINE_CTA, LINE_HREF, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  title: "高雄旗山行銷｜AEO、GEO 與網頁製作",
+  description: "日月數位行銷（SunMoon Digital，簡稱日月行銷）從高雄旗山出發，提供 AEO、GEO 搜尋優化、網頁製作、CMS、廣告設計與投放、短影音製作。",
   alternates: { canonical: "/" },
 };
 
 const PILLAR_ICON = { research: "research", brand: "brand", ai: "ai" } as const;
-const HOME_FAQ = [FAQS[1], FAQS[2], FAQS[3], FAQS[5]];
+const HOME_FAQ = [FAQS[1], FAQS[4], FAQS[5], FAQS[6], FAQS[8]];
 
 export default function HomePage() {
   const geo = SERVICES.geo;
@@ -34,8 +36,7 @@ export default function HomePage() {
               <span className="gold-grad">更陪您找出生意的關鍵</span>
             </h1>
             <p className="hero-lead">
-              站在經營者的角度，透過<strong>市場調查</strong>、<strong>品牌設計</strong>與<strong>AI 搜尋曝光</strong>
-              ，協助找出經營與行銷問題，讓更多潛在客戶認識、找到您，並增加消費機會。
+              <strong>日月數位行銷</strong>（SunMoon Digital，簡稱日月行銷）是從高雄旗山出發的數位行銷工作室。我們協助旗山在地店家做 AEO、GEO 搜尋優化，也提供網頁製作、CMS 內容管理、廣告設計與投放、短影音製作。
             </p>
             <ContactButtons />
             <ul className="trust-points" aria-label="服務承諾">
