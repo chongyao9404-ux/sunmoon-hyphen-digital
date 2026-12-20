@@ -11,5 +11,6 @@ type Env = Record<string, string | undefined>;
  */
 export function isBrandCheckOnline(env: Env = process.env): boolean {
   if (!isProductionLike(env)) return true;
+  if (env.VERCEL_ENV === "production" && env.BRAND_CHECK_PUBLIC_ENABLED !== "on") return false;
   return Boolean(loadKey(env.BRAND_CHECK_ENCRYPTION_KEY)) && hasUpstash(env);
 }

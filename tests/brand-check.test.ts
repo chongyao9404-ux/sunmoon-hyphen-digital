@@ -107,6 +107,14 @@ describe("加密", () => {
 });
 
 describe("收件 API", () => {
+  it("正式環境沒有明確開通時不收件，即使金鑰和儲存已就緒", async () => {
+    const store = memStore();
+    expect((await handleBrandCheck(req(valid), {env:{...prodEnv,VERCEL_ENV:"production"},store})).status).toBe(503);
+    expect(store.saved).toHaveLength(0);
+    expect((await handleBrandCheck(req(valid), {env:{...prodEnv,VERCEL_ENV:"production",BRAND_CHECK_PUBLIC_ENABLED:"on"},store})).status).toBe(200);
+    expect(store.saved).toHaveLength(1);
+  });
+
   it("只有確認儲存成功才提醒；提醒失敗不影響已儲存的申請", async () => {
     const store = memStore();
     const attempts: string[] = [];

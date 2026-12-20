@@ -57,6 +57,9 @@ function sameOrigin(req: Request): boolean {
 export async function handleBrandCheck(req: Request, deps: Deps = {}): Promise<Response> {
   const env = deps.env ?? process.env;
   const now = deps.now ?? (() => new Date());
+  if (env.VERCEL_ENV === "production" && env.BRAND_CHECK_PUBLIC_ENABLED !== "on") {
+    return json({ ok: false, code: "UNAVAILABLE", message: FALLBACK }, 503);
+  }
 
   if (!sameOrigin(req)) return json({ ok: false, code: "FORBIDDEN", message: "請從本網站表單送出。" }, 403);
 

@@ -105,3 +105,41 @@ export function getStore(env: Env = process.env, fetchImpl?: typeof fetch): Subm
   if (!isProductionLike(env)) return fileStore(path.join(process.cwd(), ".data"));
   return null;
 }
+
+/** Server-only bounded read. The caller must authenticate before invoking it. */
+export async function listStoredInquiries(offset: number, count: number, env: Env = process.env): Promise<StoredRecord[]> {
+  const cfg = upstashConfig(env);
+  const start = Math.max(0, Math.min(MAX_RECORDS - 1, offset));
+  const end = Math.min(MAX_RECORDS - 1, start + Math.max(1, Math.min(40, count)) - 1);
+  let rows: string[];
+  if (cfg) {
+    const res = await fetch(cfg.url, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${cfg.token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(["LRANGE", LIST_KEY, start, end]),
+      cache: "no-store",
+      signal: AbortSignal.timeout(4500),
+    });
+    if (!res.ok) throw new Error("Inquiry storage read failed");
+    const out = await res.json() as { result?: unknown };
+    if (!Array.isArray(out.result)) throw new Error("Invalid inquiry storage response");
+    rows = out.result.filter((row): row is string => typeof row === "string");
+  } else if (isProductionLike(env)) {
+    throw new Error("Inquiry storage is not configured");
+  } else {
+    try {
+      const { readFile } = await import("node:fs/promises");
+      rows = (await readFile(path.join(process.cwd(), ".data", "brand-check.jsonl"), "utf8"))
+        .split("\n").filter(Boolean).reverse().slice(start, end + 1);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+      throw error;
+    }
+  }
+  return rows.flatMap((row) => {
+    try {
+      const item = JSON.parse(row) as StoredRecord;
+      return typeof item?.id === "string" && typeof item.createdAt === "string" && typeof item.enc === "string" ? [item] : [];
+    } catch { return []; }
+  });
+}
