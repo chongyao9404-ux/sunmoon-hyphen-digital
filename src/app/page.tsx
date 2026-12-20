@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const services = [
   { name: "搜尋健檢", href: "/geo-ai-search", text: "分開測試品牌名稱與顧客常問的問題，核對答案和引用來源，列出優先改善項目。" },
   { name: "品牌與內容", href: "/brand-content", text: "廣告設計、品牌內容和短影音製作，讓顧客一眼看懂你的特色。" },
-  { name: "網站與推廣", href: "/website-promotion", text: "網頁製作與廣告投放，讓顧客找到對的頁面，知道怎麼聯絡或預約。" },
+  { name: "網站與推廣", href: "/website-promotion", text: "網頁設計、網站製作、CMS 內容管理與廣告投放，讓顧客找到對的頁面。" },
 ];
 
 export default function HomePage() {
