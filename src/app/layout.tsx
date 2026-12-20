@@ -12,7 +12,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} ${SITE.nameEn}｜高雄旗山 Google 與 AI 搜尋健檢`,
+    default: `${SITE.name} ${SITE.nameEn}｜高雄旗山 AEO 與 GEO 搜尋優化`,
     template: `%s｜${SITE.name}`,
   },
   description: SITE.description,

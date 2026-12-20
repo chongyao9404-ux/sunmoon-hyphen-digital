@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 const services = [
   { name: "搜尋健檢", href: "/geo-ai-search", text: "分開測試品牌名稱與顧客常問的問題，核對答案和引用來源，列出優先改善項目。" },
-  { name: "品牌與內容", href: "/brand-content", text: "整理品牌定位與視覺，讓官網、社群和宣傳素材傳達同一個訊息。" },
-  { name: "網站與推廣", href: "/website-promotion", text: "整理網站、搜尋資訊與推廣入口，讓看到你的客人知道怎麼聯絡或預約。" },
+  { name: "品牌與內容", href: "/brand-content", text: "廣告設計、品牌內容和短影音製作，讓顧客一眼看懂你的特色。" },
+  { name: "網站與推廣", href: "/website-promotion", text: "網頁製作與廣告投放，讓顧客找到對的頁面，知道怎麼聯絡或預約。" },
 ];
 
 export default function HomePage() {
@@ -19,9 +19,9 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero-grid">
           <div>
-            <p className="eyebrow">日月數位行銷・高雄旗山</p>
+            <p className="eyebrow">高雄旗山・AEO 與 GEO 搜尋優化</p>
             <h1 id="hero-title">把品牌做好，<br /><span className="gold-grad">也讓客人找得到。</span></h1>
-            <p className="hero-lead">日月數位行銷（SunMoon Digital，簡稱日月行銷）從高雄旗山出發，協助在地店家整理品牌資訊，檢查顧客能否透過 Google 與 AI 搜尋找到你。</p>
+            <p className="hero-lead">日月數位行銷（SunMoon Digital，簡稱日月行銷）從高雄旗山出發，協助在地店家整理品牌資訊，透過 AEO 把常見問題的答案寫清楚，再用 GEO 檢查 AI 找不找得到、會不會提到你的品牌。</p>
             <div className="btn-row">
               <a className="btn btn-gold" href={LINE_HREF} target={SITE.line ? "_blank" : undefined} rel={SITE.line ? "noopener noreferrer" : undefined}>LINE 詢問搜尋健檢</a>
             </div>

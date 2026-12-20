@@ -31,8 +31,8 @@ export default function GeoPage() {
             <div className="container">
               <SectionHead
                 kicker="WHAT IS GEO"
-                title="什麼是 GEO？"
-                lead="GEO（Generative Engine Optimization，生成式引擎優化）是讓 AI 搜尋工具在回答問題時，能正確理解、描述並引用您品牌的一系列做法。"
+                title="AEO 與 GEO 有什麼差別？"
+                lead="AEO（答案引擎最佳化）是把顧客常問的問題寫成清楚的答案；GEO（生成式引擎最佳化）是改善生成式 AI 找到、理解和引用品牌資訊的機會。兩者可以用同一份網站內容一起做。"
                 id="what-title"
               />
               <div className="compare" role="region" aria-label="傳統 SEO 與 GEO 比較" tabIndex={0}>
