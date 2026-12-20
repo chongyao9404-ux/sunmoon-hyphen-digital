@@ -6,6 +6,8 @@ export const PUBLIC_ROUTES: { path: string; title: string; priority: number }[] 
   { path: "/geo-ai-search", title: "GEO 與 AI 搜尋曝光", priority: 0.9 },
   { path: "/consulting", title: "網路行銷顧問", priority: 0.8 },
   { path: "/market-research", title: "市場調查與競品分析", priority: 0.8 },
+  { path: "/brand-content", title: "品牌與內容", priority: 0.8 },
+  { path: "/website-promotion", title: "網站與推廣", priority: 0.8 },
   { path: "/brand-design", title: "品牌形象設計", priority: 0.8 },
   { path: "/ad-design", title: "廣告設計", priority: 0.8 },
   { path: "/short-video", title: "短影音行銷", priority: 0.8 },

@@ -12,7 +12,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} ${SITE.nameEn}｜GEO 與 AI 搜尋曝光・網路行銷顧問`,
+    default: `${SITE.name} ${SITE.nameEn}｜高雄旗山 Google 與 AI 搜尋健檢`,
     template: `%s｜${SITE.name}`,
   },
   description: SITE.description,
@@ -47,7 +47,7 @@ const orgLd = {
       "@type": ["Organization", "ProfessionalService"],
       "@id": absoluteUrl("/#org"),
       name: SITE.name,
-      alternateName: [SITE.nameEn, "日月數位"],
+      alternateName: [SITE.nameEn, SITE.shortName, "日月數位"],
       slogan: SITE.slogan,
       description: SITE.positioning,
       url: absoluteUrl("/"),
@@ -70,7 +70,8 @@ const orgLd = {
       "@type": "WebSite",
       "@id": absoluteUrl("/#website"),
       url: absoluteUrl("/"),
-      name: `${SITE.name} ${SITE.nameEn}`,
+      name: SITE.name,
+      alternateName: [SITE.nameEn, SITE.shortName],
       inLanguage: SITE.locale,
       publisher: { "@id": absoluteUrl("/#org") },
     },

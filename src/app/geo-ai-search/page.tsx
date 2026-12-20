@@ -88,7 +88,27 @@ export default function GeoPage() {
             </div>
           </section>
         }
-        after={<LocalSearchSlot />}
+        after={
+          <>
+            <section className="section section-alt" id="report-sample" aria-labelledby="report-sample-title">
+              <div className="container">
+                <SectionHead kicker="SAMPLE REPORT" title="搜尋健檢報告示範" lead="以下為虛構的旗山花店情境，僅示範報告寫法，不是實際客戶、搜尋結果或成效。" id="report-sample-title" />
+                <div className="compare" role="region" aria-label="示範報告檢測明細" tabIndex={0}>
+                  <table>
+                    <thead><tr><th scope="col">檢查項目</th><th scope="col">怎麼記錄</th><th scope="col">下一步</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">品牌名稱搜尋</th><td>記錄搜尋詞、測試時間、是否出現官網及來源。</td><td>核對名稱、網址與營業資訊是否一致。</td></tr>
+                      <tr><th scope="row">旗山哪裡可以訂花？</th><td>另外記錄不帶店名時有沒有被提到、引用哪一頁。</td><td>讓服務頁清楚交代訂購方式、取貨地點與聯絡方式。</td></tr>
+                      <tr><th scope="row">平台未測到</th><td>標示「未測試」或實際原因，不填零分或當成沒被推薦。</td><td>等能測試時補上原始回答和來源。</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="section-lead">這份健檢會提供觀察結果和改善順序，不承諾排名、推薦或客流。</p>
+              </div>
+            </section>
+            <LocalSearchSlot />
+          </>
+        }
         extraFaqs={GEO_FAQ}
       />
     </>

@@ -72,6 +72,7 @@ export function resolveLine(env: Env = process.env): LineContact | null {
 export const SITE = {
   name: "日月數位行銷",
   nameEn: "SunMoon Digital",
+  shortName: "日月行銷",
   slogan: "讓品牌發光・讓世界看見",
   url: resolveSiteUrl(),
   indexable: resolveIndexable(),
@@ -80,7 +81,7 @@ export const SITE = {
   positioning:
     "我們不只是幫您製作廣告，而是站在經營者的角度，透過市場調查、品牌設計與 AI 搜尋曝光，協助找出經營與行銷問題，讓更多潛在客戶認識、找到您，並增加消費機會。",
   description:
-    "日月數位行銷（SunMoon Digital）是站在經營者角度的數位行銷顧問團隊，提供 GEO 與 AI 搜尋曝光、網路行銷顧問、市場調查與競品分析、品牌形象設計、廣告設計、短影音行銷、社群廣告投放與成效分析八大服務。",
+    "高雄旗山的日月數位行銷（SunMoon Digital，簡稱日月行銷），提供 Google 與 AI 搜尋健檢、GEO、品牌設計、廣告與短影音行銷。查看健檢內容與示範報告，透過 LINE 聯絡。",
   phones: [
     { display: "0909-589-030", tel: "+886909589030" },
     { display: "0988-698-230", tel: "+886988698230" },
@@ -89,7 +90,7 @@ export const SITE = {
   /** 已確認的官方社群與商家檔案網址（填入後會自動加入 JSON-LD 的 sameAs，協助 AI 辨識品牌） */
   sameAs: [] as string[],
   areaServed: "台灣",
-  lastUpdated: "2026-11-29",
+  lastUpdated: "2026-12-20",
 } as const;
 
 /** 功能開關 */
