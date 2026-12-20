@@ -2057,3 +2057,13 @@ textarea {
 .sun-home .sun-questions details p { margin:.75rem 0 0; }
 #report-sample { scroll-margin-top:6rem; }
 @media (max-width:720px) { .sun-home .sun-cards { grid-template-columns:1fr; } }
+
+.cms-editor { display:grid; gap:1rem; max-width:50rem; margin-top:1.5rem; }
+.cms-editor fieldset { display:grid; gap:1rem; min-width:0; border:1px solid #51617b; border-radius:.75rem; padding:1rem; }
+.cms-editor legend { font-weight:800; padding:0 .5rem; }
+.cms-editor label { display:grid; gap:.4rem; font-weight:650; }
+.cms-editor input,.cms-editor textarea { font:inherit; color:#fff; background:#142742; border:1px solid #64748b; border-radius:.4rem; padding:.7rem; resize:vertical; width:100%; }
+.cms-editor button:disabled { opacity:.6; cursor:not-allowed; }
+.cms-article { margin:1rem 0; padding:1rem 0; border-bottom:1px solid #51617b; }
+.cms-article p { white-space:pre-wrap; overflow-wrap:anywhere; }
+.cms-article img,.cms-hero-image { max-width:100%; height:auto; object-fit:contain; }

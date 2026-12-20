@@ -1,5 +1,7 @@
+/* eslint-disable @next/next/no-img-element -- CMS accepts plain HTTPS images without proxying them. */
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getPublished } from "@/lib/cms/store";
 import { LogoFull } from "@/components/Logo";
 import { LINE_HREF, SITE } from "@/lib/site";
 
@@ -13,20 +15,21 @@ const services = [
   { name: "網站與推廣", href: "/website-promotion", text: "網頁設計、網站製作、CMS 內容管理與廣告投放，讓顧客找到對的頁面。" },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const cms = await getPublished();
   return (
     <div className="sun-home">
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero-grid">
           <div>
             <p className="eyebrow">高雄旗山・AEO 與 GEO 搜尋優化</p>
-            <h1 id="hero-title">把品牌做好，<br /><span className="gold-grad">也讓客人找得到。</span></h1>
-            <p className="hero-lead">日月數位行銷（SunMoon Digital，簡稱日月行銷）從高雄旗山出發，協助在地店家整理品牌資訊，透過 AEO 把常見問題的答案寫清楚，再用 GEO 檢查 AI 找不找得到、會不會提到你的品牌。</p>
+            <h1 id="hero-title">{cms.title || <>把品牌做好，<br /><span className="gold-grad">也讓客人找得到。</span></>}</h1>
+            <p className="hero-lead">{cms.lead || "日月數位行銷（SunMoon Digital，簡稱日月行銷）從高雄旗山出發，協助在地店家整理品牌資訊，透過 AEO 把常見問題的答案寫清楚，再用 GEO 檢查 AI 找不找得到、會不會提到你的品牌。"}</p>
             <div className="btn-row">
               <a className="btn btn-gold" href={LINE_HREF} target={SITE.line ? "_blank" : undefined} rel={SITE.line ? "noopener noreferrer" : undefined}>LINE 詢問搜尋健檢</a>
             </div>
           </div>
-          <div className="hero-visual"><LogoFull className="hero-logo" /></div>
+          <div className="hero-visual">{cms.imageUrl ? <img className="hero-logo cms-hero-image" src={cms.imageUrl} alt={cms.imageAlt} referrerPolicy="no-referrer" /> : <LogoFull className="hero-logo" />}</div>
         </div>
       </section>
 
@@ -39,7 +42,7 @@ export default function HomePage() {
               <Link key={service.href} href={service.href} className="sun-card">
                 <p className="eyebrow">0{index + 1}</p>
                 <h3>{service.name}</h3>
-                <p>{service.text}</p>
+                <p>{cms.services[index] || service.text}</p>
               </Link>
             ))}
           </div>
@@ -54,6 +57,8 @@ export default function HomePage() {
           <Link className="btn btn-white" href="/geo-ai-search#report-sample">看示範報告</Link>
         </div>
       </section>
+
+      {cms.articles.length > 0 && <section className="section section-alt"><div className="container"><h2>日月行銷文章</h2><Link href="/articles">閱讀最新文章</Link></div></section>}
 
       <section className="section" aria-labelledby="questions-title">
         <div className="container sun-questions">
